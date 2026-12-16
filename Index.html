@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>Assistente Terça-feira</title>
+<style>
+* {
+box-sizing: border-box;
+outline: none;
+-webkit-tap-highlight-color: transparent;
+}
+
+*:focus,
+*:focus-visible,
+*:active {
+outline: none !important;
+}
+
+body {
+font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+background-color: #000000;
+color: #f3f4f6;
+margin: 0;
+padding: 24px 16px 155px 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+.header-top-container {
+width: 100%;
+max-width: 600px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 18px;
+margin-bottom: 16px;
+position: relative;
+z-index: 20;
+}
+
+.header-bar {
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+z-index: 30;
+min-height: 54px;
+}
+
+/* Wrapper da pílula com personagens saindo pelas laterais atrás da borda colorida */
+.title-pill-wrapper {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto;
+}
+
+.header-character {
+position: absolute;
+top: 50%;
+width: 48px;
+height: 52px;
+z-index: 1;
+pointer-events: none;
+filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-character.girl-left {
+left: -34px;
+transform: translateY(-50%) rotate(-10deg);
+animation: peekLeft 4.4s ease-in-out infinite;
+}
+
+.header-character.boy-right {
+right: -34px;
+transform: translateY(-50%) rotate(10deg);
+animation: peekRight 4.4s ease-in-out infinite;
+}
+
+.title-pill-wrapper:hover .header-character.girl-left {
+transform: translateY(-52%) translateX(-4px) rotate(-14deg);
+}
+
+.title-pill-wrapper:hover .header-character.boy-right {
+transform: translateY(-52%) translateX(4px) rotate(14deg);
+}
+
+@keyframes peekLeft {
+0%, 100% { transform: translateY(-50%) translateX(0px) rotate(-10deg); }
+50% { transform: translateY(-53%) translateX(-3px) rotate(-13deg); }
+}
+
+@keyframes peekRight {
+0%, 100% { transform: translateY(-50%) translateX(0px) rotate(10deg); }
+50% { transform: translateY(-53%) translateX(3px) rotate(13deg); }
+}
+
+.title-pill {
+position: relative;
+z-index: 2;
+padding: 2px;
+border-radius: 9999px;
+background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+box-shadow: 0 4px 18px rgba(66, 133, 244, 0.35);
+}
+
+.title-pill h1 {
+margin: 0;
+padding: 10px 26px;
+border-radius: 9999px;
+background-color: #0b0b0d;
+color: #f9fafb;
+font-size: 1.15rem;
+font-weight: 600;
+letter-spacing: 0.3px;
+text-align: center;
+white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+.title-pill h1 {
+padding: 9px 18px;
+font-size: 1.02rem;
+}
+.header-character {
+width: 42px;
+height: 46px;
+}
+.header-character.girl-left {
+left: -29px;
+}
+.header-character.boy-right {
+right: -29px;
+}
+}
+
+.settings-btn {
+position: absolute;
+right: 0;
+z-index: 50;
+pointer-events: auto !important;
+touch-action: manipulation;
+-webkit-user-select: none;
+user-select: none;
+width: 44px;
+height: 44px;
+border-radius: 50%;
+border: 1px solid #3f3f46;
+background-color: #18181b;
+color: #f3f4f6;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+outline: none;
+transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-btn svg,
+.diary-fab-btn svg,
+.modal-close-btn svg,
+.send-text-btn svg,
+.voice-circle-btn svg,
+.diary-cover-emblem,
+.diary-cover-emblem svg,
+.diary-cover-title,
+.diary-cover-subtitle,
+.diary-badge {
+pointer-events: none;
+}
+
+.settings-btn:hover {
+background-color: #27272a;
+border-color: #9b72cb;
+box-shadow: 0 0 14px rgba(155, 114, 203, 0.28);
+}
+
+.settings-btn:active {
+transform: scale(0.94);
+}
+
+.settings-btn svg {
+width: 22px;
+height: 22px;
+fill: currentColor;
+}
+
+/* Visual aprimorado ao redor do quadrado central */
+.container-glow-frame {
+width: 100%;
+max-width: 600px;
+padding: 1.5px;
+border-radius: 20px;
+background: linear-gradient(135deg, rgba(66, 133, 244, 0.65), rgba(155, 114, 203, 0.55), rgba(217, 101, 112, 0.65));
+box-shadow:
+0 12px 36px rgba(0, 0, 0, 0.8),
+0 0 28px rgba(66, 133, 244, 0.18),
+0 0 42px rgba(155, 114, 203, 0.12);
+transition: box-shadow 0.3s ease;
+}
+
+.container-glow-frame:hover {
+box-shadow:
+0 14px 40px rgba(0, 0, 0, 0.85),
+0 0 34px rgba(66, 133, 244, 0.24),
+0 0 48px rgba(217, 101, 112, 0.16);
+}
+
+.container {
+width: 100%;
+background: linear-gradient(180deg, #222226 0%, #1c1c20 100%);
+border: 1px solid rgba(255, 255, 255, 0.06);
+padding: 20px;
+border-radius: 18.5px;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.controle-voz {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+label {
+font-weight: 600;
+color: #e4e4e7;
+font-size: 13px;
+}
+
+select {
+padding: 10px 12px;
+border-radius: 10px;
+border: 1px solid #3f3f46;
+font-size: 14px;
+width: 100%;
+background-color: #141417;
+color: #f3f4f6;
+outline: none;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:focus {
+border-color: #9b72cb;
+box-shadow: 0 0 0 2px rgba(155, 114, 203, 0.2);
+outline: none;
+}
+
+.status-aviso {
+padding: 10px 12px;
+border-radius: 10px;
+font-size: 13px;
+text-align: center;
+display: none;
+}
+
+.status-aviso.erro {
+background-color: #2d1215;
+color: #fca5a5;
+border: 1px solid #7f1d1d;
+display: block;
+}
+
+.status-aviso.aviso {
+background-color: #27200e;
+color: #fcd34d;
+border: 1px solid #78350f;
+display: block;
+}
+
+.status-aviso.sucesso {
+background-color: #0f291e;
+color: #6ee7b7;
+border: 1px solid #065f46;
+display: block;
+}
+
+.caixa-mensagens {
+padding: 16px;
+border-radius: 14px;
+background-color: #131316;
+border: 1px solid rgba(255, 255, 255, 0.05);
+box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+min-height: 230px;
+max-height: 410px;
+overflow-y: auto;
+color: #e5e7eb;
+font-size: 0.95rem;
+line-height: 1.55;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.message {
+padding: 10px 14px;
+border-radius: 14px;
+max-width: 88%;
+word-wrap: break-word;
+border: none;
+}
+
+.message.user {
+align-self: flex-end;
+background-color: #1e3a5f;
+color: #dbeafe;
+border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+align-self: flex-start;
+background-color: #27272a;
+color: #f4f4f5;
+border-bottom-left-radius: 4px;
+}
+
+.message.system {
+align-self: center;
+background-color: #232327;
+color: #a1a1aa;
+font-size: 0.85rem;
+padding: 7px 12px;
+border-radius: 9999px;
+}
+
+/* Botões redondos com frases prontas clicáveis abaixo da área principal */
+.quick-phrases-wrapper {
+width: 100%;
+max-width: 600px;
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 8px;
+margin-top: 2px;
+margin-bottom: 10px;
+}
+
+.quick-phrase-btn {
+padding: 8px 16px;
+border-radius: 9999px;
+border: 1px solid #3f3f46;
+background-color: #18181b;
+color: #e4e4e7;
+font-size: 13px;
+font-weight: 500;
+cursor: pointer;
+outline: none;
+touch-action: manipulation;
+transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.quick-phrase-btn:hover {
+background-color: #27272a;
+border-color: #9b72cb;
+color: #ffffff;
+box-shadow: 0 0 12px rgba(155, 114, 203, 0.24);
+}
+
+.quick-phrase-btn:active {
+transform: scale(0.96);
+}
+
+/* Dock inferior e botões flutuantes no canto inferior direito */
+.bottom-dock {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)) 16px;
+background: linear-gradient(to top, rgba(0, 0, 0, 0.98) 70%, rgba(0, 0, 0, 0));
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+z-index: 1000;
+pointer-events: none;
+}
+
+.voice-hint,
+.input-bar-wrapper {
+pointer-events: auto;
+}
+
+.diary-fab-anchor {
+width: 100%;
+max-width: 600px;
+display: flex;
+justify-content: flex-end;
+margin-bottom: 4px;
+pointer-events: none;
+}
+
+/* Botão do Diário Compartilhado acima do microfone (canto inferior direito) */
+.diary-fab-btn {
+position: relative;
+z-index: 1010;
+pointer-events: auto !important;
+touch-action: manipulation;
+-webkit-user-select: none;
+user-select: none;
+width: 48px;
+height: 48px;
+border-radius: 14px;
+border: 1px solid rgba(155, 114, 203, 0.5);
+background: linear-gradient(145deg, #242138, #18181b);
+color: #f4f4f5;
+box-shadow:
+0 6px 20px rgba(0, 0, 0, 0.75),
+0 0 16px rgba(155, 114, 203, 0.25);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+outline: none;
+transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.diary-fab-btn:hover {
+transform: translateY(-2px) scale(1.05);
+border-color: #9b72cb;
+box-shadow:
+0 10px 24px rgba(0, 0, 0, 0.85),
+0 0 22px rgba(155, 114, 203, 0.42);
+}
+
+.diary-fab-btn:active {
+transform: scale(0.94);
+}
+
+.diary-badge {
+position: absolute;
+top: -4px;
+right: -4px;
+min-width: 18px;
+height: 18px;
+padding: 0 5px;
+border-radius: 9999px;
+background: linear-gradient(135deg, #4285f4, #d96570);
+color: #ffffff;
+font-size: 10px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 2px solid #000000;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.diary-badge.oculto {
+display: none;
+}
+
+.voice-hint {
+font-size: 12px;
+font-weight: 600;
+color: #a1a1aa;
+background-color: rgba(24, 24, 27, 0.92);
+padding: 4px 12px;
+border-radius: 9999px;
+border: 1px solid #27272a;
+transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.voice-hint.gravando {
+color: #fca5a5;
+border-color: #d96570;
+}
+
+.input-bar-wrapper {
+width: 100%;
+max-width: 600px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.text-input-pill {
+flex: 1;
+padding: 2px;
+border-radius: 9999px;
+background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+box-shadow: 0 4px 18px rgba(66, 133, 244, 0.35);
+display: flex;
+}
+
+.text-input-box {
+flex: 1;
+display: flex;
+align-items: center;
+background-color: #0b0b0d;
+border-radius: 9999px;
+padding: 6px 8px 6px 18px;
+}
+
+.text-input-box input {
+flex: 1;
+background: transparent;
+border: none;
+color: #f9fafb;
+font-size: 15px;
+outline: none;
+min-width: 0;
+}
+
+.send-text-btn {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+border: none;
+background-color: #27272a;
+color: #e4e4e7;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+flex-shrink: 0;
+outline: none;
+transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.send-text-btn:hover {
+background-color: #3f3f46;
+color: #ffffff;
+}
+
+.send-text-btn:active {
+transform: scale(0.94);
+}
+
+.voice-circle-btn {
+width: 52px;
+height: 52px;
+border-radius: 50%;
+border: none;
+background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+color: #ffffff;
+box-shadow: 0 4px 18px rgba(66, 133, 244, 0.45);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+flex-shrink: 0;
+outline: none;
+user-select: none;
+-webkit-user-select: none;
+touch-action: none;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voice-circle-btn.gravando {
+transform: scale(1.12);
+background: linear-gradient(135deg, #ef4444, #d96570);
+box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.25), 0 8px 26px rgba(239, 68, 68, 0.65);
+}
+
+/* Modais gerais */
+.modal-overlay {
+ position: fixed;
+ inset: 0;
+ background-color: rgba(0, 0, 0, 0.78);
+ backdrop-filter: blur(5px);
+ -webkit-backdrop-filter: blur(5px);
+ display: none;
+ align-items: center;
+ justify-content: center;
+ z-index: 2000;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transition: opacity 0.25s ease;
+ padding: 16px;
+ }
+
+#diaryModalOverlay { z-index: 2000; }
+#settingsModalOverlay { z-index: 2500; }
+#syncModalOverlay { z-index: 3000; }
+
+.modal-overlay.ativo {
+ display: flex;
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto !important;
+ }
+
+.modal-card {
+position: relative;
+z-index: 10;
+pointer-events: auto;
+width: 92%;
+max-width: 440px;
+background-color: #18181b;
+border: 1px solid #3f3f46;
+border-radius: 20px;
+padding: 22px;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+display: flex;
+flex-direction: column;
+gap: 16px;
+max-height: 90vh;
+overflow-y: auto;
+}
+
+.modal-header {
+position: relative;
+z-index: 25;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid #27272a;
+padding-bottom: 12px;
+}
+
+.modal-header h2 {
+margin: 0;
+font-size: 1.08rem;
+font-weight: 600;
+color: #f9fafb;
+}
+
+.modal-close-btn {
+pointer-events: auto !important;
+background: transparent;
+border: none;
+color: #a1a1aa;
+cursor: pointer;
+padding: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+outline: none;
+position: relative;
+z-index: 20;
+touch-action: manipulation;
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+background-color: rgba(255, 255, 255, 0.08);
+color: #f9fafb;
+}
+
+.modal-body {
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.config-grupo {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.config-grupo label {
+font-size: 13px;
+font-weight: 600;
+color: #d4d4d8;
+}
+
+.config-grupo select,
+.config-grupo input[type="range"],
+.config-grupo input[type="text"],
+.config-grupo input[type="email"],
+.config-grupo input[type="password"] {
+width: 100%;
+padding: 10px 12px;
+border-radius: 10px;
+border: 1px solid #3f3f46;
+background-color: #27272a;
+color: #f3f4f6;
+font-size: 14px;
+outline: none;
+user-select: text;
+-webkit-user-select: text;
+}
+
+.config-grupo input:focus {
+border-color: #9b72cb;
+}
+
+.modal-footer {
+position: relative;
+z-index: 25;
+pointer-events: auto;
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 6px;
+}
+
+.modal-btn {
+position: relative;
+z-index: 30;
+pointer-events: auto !important;
+padding: 10px 16px;
+border-radius: 10px;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+border: none;
+outline: none;
+touch-action: manipulation;
+transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.modal-btn:active {
+transform: scale(0.96);
+}
+
+.modal-btn.secundario {
+background-color: #27272a;
+color: #d4d4d8;
+border: 1px solid #3f3f46;
+}
+
+.modal-btn.primario {
+background: linear-gradient(135deg, #4285f4, #9b72cb);
+color: #ffffff;
+}
+
+/* Seção do Diário Compartilhado com Animação 3D */
+.diary-scene-wrapper {
+ width: 100%;
+ max-width: 390px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 12px;
+ position: relative;
+ z-index: 5;
+ pointer-events: auto;
+ }
+
+.diary-scene {
+ width: 100%;
+ height: 555px;
+ perspective: 1400px;
+ position: relative;
+ isolation: isolate;
+ pointer-events: auto;
+ }
+
+.diary-book-3d {
+ position: relative;
+ width: 100%;
+ height: 100%;
+ transform-style: preserve-3d;
+ transform: scale(0.86) rotateY(14deg) rotateX(6deg);
+ transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+ pointer-events: auto;
+ }
+
+.diary-book-3d.open {
+ transform-style: flat;
+ transform: none;
+ pointer-events: auto;
+ }
+
+.diary-back-cover {
+ position: absolute;
+ inset: 0;
+ border-radius: 8px 18px 18px 8px;
+ background: linear-gradient(145deg, #1e1b4b, #312e81);
+ border: 1px solid rgba(155, 114, 203, 0.45);
+ box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
+ transform: translateZ(-10px);
+ z-index: 1;
+ pointer-events: none !important;
+ }
+
+ .diary-book-3d.open .diary-back-cover {
+ display: none !important;
+ pointer-events: none !important;
+ }
+
+.diary-inside-page {
+ position: absolute;
+ inset: 4px;
+ border-radius: 6px 16px 16px 6px;
+ background: linear-gradient(180deg, #18181b 0%, #121215 100%);
+ border: 1px solid #3f3f46;
+ border-left: 8px solid #312e81;
+ color: #f4f4f5;
+ padding: 16px 14px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 10px;
+ z-index: 10;
+ box-shadow: inset 8px 0 18px rgba(0, 0, 0, 0.55);
+ transform: translateZ(2px);
+ pointer-events: none;
+ }
+
+ .diary-book-3d.open .diary-inside-page {
+ transform: none;
+ z-index: 20;
+ pointer-events: auto !important;
+ }
+
+/* Capa Frontal com abertura 3D */
+.diary-front-cover {
+ position: absolute;
+ inset: 0;
+ border-radius: 8px 18px 18px 8px;
+ background: linear-gradient(145deg, #312e81 0%, #4338ca 55%, #5b21b6 100%);
+ border: 1px solid rgba(251, 191, 36, 0.45);
+ border-left: 14px solid #1e1b4b;
+ z-index: 15;
+ transform-origin: left center;
+ transform: rotateY(0deg) translateZ(6px);
+ backface-visibility: hidden;
+ -webkit-backface-visibility: hidden;
+ transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.9s ease, opacity 0.35s ease, visibility 0s linear 0s;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 28px;
+ box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+ cursor: pointer;
+ pointer-events: auto;
+ }
+
+.diary-book-3d.open .diary-front-cover {
+ transform: rotateY(-180deg) translateZ(6px);
+ box-shadow: -15px 15px 35px rgba(0, 0, 0, 0.35);
+ opacity: 0;
+ pointer-events: none !important;
+ visibility: hidden !important;
+ z-index: -1 !important;
+ transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.9s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+ }
+
+.diary-cover-emblem {
+width: 74px;
+height: 74px;
+border-radius: 50%;
+border: 2px solid #fbbf24;
+background: rgba(15, 23, 42, 0.35);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 20px;
+box-shadow: 0 0 22px rgba(251, 191, 36, 0.25);
+}
+
+.diary-cover-title {
+font-size: 1.3rem;
+font-weight: 700;
+color: #ffffff;
+letter-spacing: 0.6px;
+text-align: center;
+margin-bottom: 6px;
+}
+
+.diary-cover-subtitle {
+font-size: 0.78rem;
+color: #c7d2fe;
+text-transform: uppercase;
+letter-spacing: 2px;
+text-align: center;
+}
+
+.diary-page-header {
+pointer-events: auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid #27272a;
+padding-bottom: 9px;
+position: relative;
+z-index: 15;
+gap: 6px;
+}
+
+.diary-page-title-group {
+display: flex;
+flex-direction: column;
+gap: 2px;
+min-width: 0;
+}
+
+.diary-page-title {
+font-size: 0.98rem;
+font-weight: 700;
+color: #f9fafb;
+margin: 0;
+}
+
+.diary-page-meta {
+font-size: 11px;
+color: #a1a1aa;
+display: flex;
+align-items: center;
+gap: 5px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.diary-sync-dot {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background-color: #10b981;
+box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+flex-shrink: 0;
+}
+
+.diary-sync-dot.cloud {
+background-color: #38bdf8;
+box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+.diary-header-actions {
+position: relative;
+z-index: 30;
+pointer-events: auto;
+display: flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+}
+
+.diary-connect-pill-btn {
+position: relative;
+z-index: 35;
+pointer-events: auto !important;
+padding: 5px 10px;
+border-radius: 9999px;
+border: 1px solid rgba(217, 101, 112, 0.55);
+background: linear-gradient(135deg, rgba(155, 114, 203, 0.22), rgba(217, 101, 112, 0.22));
+color: #f9a8d4;
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+touch-action: manipulation;
+transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.diary-connect-pill-btn:hover {
+border-color: #f472b6;
+color: #ffffff;
+}
+
+.diary-connect-pill-btn:active {
+transform: scale(0.95);
+}
+
+
+/* Contador de Tempo de Relacionamento (Tempo Juntos) */
+.diary-relationship-card {
+background: linear-gradient(135deg, rgba(66, 133, 244, 0.14), rgba(155, 114, 203, 0.18), rgba(217, 101, 112, 0.16));
+border: 1px solid rgba(217, 101, 112, 0.38);
+border-radius: 13px;
+padding: 9px 11px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+position: relative;
+z-index: 15;
+flex-shrink: 0;
+}
+
+.diary-rel-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 6px;
+}
+
+.diary-rel-title {
+font-size: 11px;
+font-weight: 700;
+color: #f9a8d4;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+letter-spacing: 0.3px;
+}
+
+.diary-rel-edit-btn {
+position: relative;
+z-index: 30;
+pointer-events: auto !important;
+background: rgba(24, 24, 27, 0.72);
+border: 1px solid rgba(255, 255, 255, 0.12);
+color: #e4e4e7;
+border-radius: 9999px;
+padding: 3px 9px;
+font-size: 10.5px;
+font-weight: 600;
+cursor: pointer;
+outline: none;
+touch-action: manipulation;
+transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.diary-rel-edit-btn:hover {
+border-color: #f472b6;
+background-color: #27272a;
+}
+
+.diary-rel-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 5px;
+}
+
+.diary-rel-unit {
+background-color: rgba(11, 11, 13, 0.78);
+border: 1px solid rgba(255, 255, 255, 0.07);
+border-radius: 9px;
+padding: 5px 4px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.diary-rel-num {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+font-size: 0.92rem;
+font-weight: 800;
+color: #ffffff;
+line-height: 1.15;
+}
+
+.diary-rel-lbl {
+font-size: 9.5px;
+color: #a1a1aa;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.diary-rel-sub {
+font-size: 10.5px;
+color: #d4d4d8;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+}
+
+.diary-rel-editor {
+display: none;
+align-items: center;
+gap: 6px;
+margin-top: 2px;
+}
+
+.diary-rel-editor.ativo {
+display: flex;
+}
+
+.diary-rel-editor input[type="date"] {
+flex: 1;
+min-width: 0;
+background-color: #0b0b0d;
+border: 1px solid #3f3f46;
+border-radius: 8px;
+padding: 5px 8px;
+color: #f9fafb;
+font-size: 11.5px;
+color-scheme: dark;
+}
+
+.diary-rel-save-btn {
+position: relative;
+z-index: 30;
+pointer-events: auto !important;
+padding: 5px 10px;
+border-radius: 8px;
+border: none;
+background: linear-gradient(135deg, #ec4899, #9b72cb);
+color: #ffffff;
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+flex-shrink: 0;
+}
+
+.diary-entries-list {
+flex: 1;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding-right: 2px;
+}
+
+.diary-entry-card {
+background-color: #202025;
+border: 1px solid #2e2e36;
+border-radius: 12px;
+padding: 11px 12px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.diary-entry-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+font-size: 11px;
+color: #a1a1aa;
+}
+
+.diary-entry-author {
+font-weight: 600;
+color: #c4b5fd;
+}
+
+.diary-entry-author.parceira {
+color: #f9a8d4;
+}
+
+.diary-entry-text {
+font-size: 13px;
+line-height: 1.45;
+color: #e4e4e7;
+margin: 0;
+}
+
+.diary-entry-actions {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+gap: 8px;
+margin-top: 2px;
+}
+
+.diary-like-btn {
+background: #27272a;
+border: 1px solid #3f3f46;
+color: #d4d4d8;
+border-radius: 9999px;
+padding: 3px 10px;
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+outline: none;
+transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.diary-like-btn.curtido {
+background: rgba(217, 101, 112, 0.18);
+border-color: #d96570;
+color: #fda4af;
+}
+
+.diary-new-entry-box {
+display: flex;
+align-items: center;
+gap: 8px;
+border-top: 1px solid #27272a;
+padding-top: 10px;
+position: relative;
+z-index: 15;
+}
+
+.diary-new-entry-box input {
+flex: 1;
+min-width: 0;
+background-color: #0b0b0d;
+border: 1px solid #3f3f46;
+border-radius: 9999px;
+padding: 8px 14px;
+color: #f9fafb;
+font-size: 13px;
+outline: none;
+pointer-events: auto;
+user-select: text;
+-webkit-user-select: text;
+}
+
+.diary-new-entry-box input:focus {
+border-color: #9b72cb;
+}
+
+.diary-add-btn {
+padding: 8px 14px;
+border-radius: 9999px;
+border: none;
+background: linear-gradient(135deg, #4285f4, #9b72cb);
+color: #ffffff;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+outline: none;
+flex-shrink: 0;
+position: relative;
+z-index: 20;
+pointer-events: auto;
+touch-action: manipulation;
+transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.diary-add-btn:active {
+transform: scale(0.95);
+}
+
+.diary-hint-pill {
+font-size: 12px;
+color: #a1a1aa;
+background-color: rgba(24, 24, 27, 0.9);
+border: 1px solid #27272a;
+padding: 5px 14px;
+border-radius: 9999px;
+}
+
+/* Estilos do Modal de Convite & Sincronização do Diário */
+.sync-tabs {
+display: flex;
+gap: 6px;
+background-color: #121215;
+padding: 4px;
+border-radius: 12px;
+border: 1px solid #27272a;
+}
+
+.sync-tab-btn {
+position: relative;
+z-index: 25;
+pointer-events: auto !important;
+flex: 1;
+padding: 8px 10px;
+border-radius: 9px;
+border: none;
+background: transparent;
+color: #a1a1aa;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sync-tab-btn.ativo {
+background-color: #27272a;
+color: #f9fafb;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.sync-panel {
+display: none;
+flex-direction: column;
+gap: 12px;
+}
+
+.sync-panel.ativo {
+display: flex;
+}
+
+.sync-status-card {
+background-color: #121215;
+border: 1px solid #2e2e36;
+border-radius: 12px;
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+font-size: 12.5px;
+color: #d4d4d8;
+}
+
+.sync-status-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.invite-code-box {
+background: linear-gradient(145deg, #1e1b4b, #18181b);
+border: 1px dashed rgba(155, 114, 203, 0.65);
+border-radius: 14px;
+padding: 14px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+text-align: center;
+}
+
+.invite-code-label {
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 1.5px;
+color: #c7d2fe;
+font-weight: 600;
+}
+
+.invite-code-value {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+font-size: 1.45rem;
+font-weight: 800;
+letter-spacing: 2.5px;
+color: #fbbf24;
+user-select: all;
+}
+
+.invite-btn-row {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 8px;
+width: 100%;
+}
+
+.invite-action-btn {
+position: relative;
+z-index: 25;
+pointer-events: auto !important;
+padding: 8px 12px;
+border-radius: 9999px;
+border: 1px solid #3f3f46;
+background-color: #27272a;
+color: #f3f4f6;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.invite-action-btn:hover {
+border-color: #9b72cb;
+background-color: #323238;
+}
+
+.invite-action-btn.destaque {
+background: linear-gradient(135deg, #4285f4, #9b72cb);
+border: none;
+color: #ffffff;
+}
+
+.sync-divider {
+text-align: center;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.2px;
+color: #71717a;
+margin: 2px 0;
+}
+
+.sync-helper-text {
+font-size: 12px;
+line-height: 1.45;
+color: #a1a1aa;
+margin: 0;
+}
+
+.sync-feedback {
+font-size: 12px;
+padding: 8px 12px;
+border-radius: 10px;
+background-color: rgba(16, 185, 129, 0.14);
+border: 1px solid rgba(16, 185, 129, 0.45);
+color: #6ee7b7;
+text-align: center;
+display: none;
+}
+
+.sync-feedback.erro {
+background-color: rgba(239, 68, 68, 0.14);
+border-color: rgba(239, 68, 68, 0.45);
+color: #fca5a5;
+}
+
+.sync-feedback.visivel {
+display: block;
+}
+
+ /* Garantia global de acessibilidade e pointer-events em todos os controles clicáveis */
+ button,
+ input,
+ select,
+ textarea,
+ .modal-close-btn,
+ .modal-btn,
+ .diary-connect-pill-btn,
+ .diary-rel-edit-btn,
+ .diary-rel-save-btn,
+ .diary-add-btn,
+ .diary-like-btn,
+ .sync-tab-btn,
+ .invite-action-btn,
+ .settings-btn,
+ .quick-phrase-btn,
+ .diary-fab-btn,
+ .send-text-btn,
+ .voice-circle-btn {
+ pointer-events: auto !important;
+ touch-action: manipulation;
+ }
+
+ .diary-page-header,
+ .diary-header-actions,
+ .diary-relationship-card,
+ .diary-rel-editor,
+ .diary-entries-list,
+ .diary-new-entry-box {
+ position: relative;
+ z-index: 30;
+ pointer-events: auto !important;
+ }
+
+ #closeDiaryModal,
+ #closeSettingsModal,
+ #closeSyncModal,
+ #openSyncModalBtn,
+ #saveRelDateBtn,
+ #diaryAddBtn,
+ #btnSalvarConfig,
+ #btnJoinPartnerRoom,
+ #btnSaveAuthProfile,
+ #btnConnectCloud {
+ position: relative;
+ z-index: 50 !important;
+ pointer-events: auto !important;
+ }
+
+ 
+/* Tela de Introdução (Splash Screen) separada */
+.splash-screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 42%, #191326 0%, #09090d 62%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  overflow: hidden;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.splash-screen-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+.splash-stage {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.splash-glow {
+  position: absolute;
+  width: 210px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.28) 0%, rgba(155, 114, 203, 0.16) 52%, transparent 75%);
+  filter: blur(12px);
+  animation: splashGlowPulse 2.6s ease-in-out infinite;
+}
+.splash-char {
+  position: absolute;
+  bottom: 14px;
+  width: 102px;
+  height: 112px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+  transform-origin: bottom center;
+}
+.splash-char.girl {
+  left: 36px;
+  z-index: 3;
+  animation: splashGirlKiss 3.4s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+.splash-char.boy {
+  right: 36px;
+  z-index: 2;
+  animation: splashBoyCheek 3.4s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+.splash-blush-pop {
+  opacity: 0.45;
+  transform-origin: center;
+  animation: splashBlush 3.4s ease-in-out forwards;
+}
+.splash-heart {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  fill: #f472b6;
+  filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.65));
+}
+.splash-heart.h1 {
+  width: 26px;
+  height: 26px;
+  top: 26px;
+  left: 50%;
+  animation: splashHeartMain 3.4s ease-out forwards;
+}
+.splash-heart.h2 {
+  width: 16px;
+  height: 16px;
+  top: 44px;
+  left: 42%;
+  fill: #fb7185;
+  animation: splashHeartSideL 3.4s ease-out forwards;
+}
+.splash-heart.h3 {
+  width: 18px;
+  height: 18px;
+  top: 38px;
+  left: 58%;
+  fill: #c084fc;
+  animation: splashHeartSideR 3.4s ease-out forwards;
+}
+@keyframes splashGlowPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes splashGirlKiss {
+  0% { transform: translateX(-28px) rotate(-6deg) scale(0.94); }
+  26% { transform: translateX(6px) rotate(4deg) scale(1); }
+  45% { transform: translateX(30px) translateY(-3px) rotate(15deg) scale(1.04); }
+  66% { transform: translateX(30px) translateY(-3px) rotate(15deg) scale(1.04); }
+  88% { transform: translateX(8px) rotate(3deg) scale(1); }
+  100% { transform: translateX(10px) rotate(4deg) scale(1); }
+}
+@keyframes splashBoyCheek {
+  0% { transform: translateX(28px) rotate(5deg) scale(0.94); }
+  28% { transform: translateX(-4px) rotate(-2deg) scale(1); }
+  45% { transform: translateX(-8px) rotate(-7deg) scale(1.01); }
+  56% { transform: translateX(-6px) translateY(-2px) rotate(-9deg) scale(1.03); }
+  75% { transform: translateX(-6px) rotate(-4deg) scale(1.01); }
+  100% { transform: translateX(-8px) rotate(-3deg) scale(1); }
+}
+@keyframes splashBlush {
+  0%, 38% { opacity: 0.45; }
+  48%, 85% { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+@keyframes splashHeartMain {
+  0%, 40% { opacity: 0; transform: translate(-50%, 14px) scale(0.3); }
+  52% { opacity: 1; transform: translate(-50%, -6px) scale(1.18); }
+  82% { opacity: 0.9; transform: translate(-50%, -26px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -40px) scale(0.85); }
+}
+@keyframes splashHeartSideL {
+  0%, 44% { opacity: 0; transform: translate(0, 10px) scale(0.3); }
+  58% { opacity: 0.95; transform: translate(-14px, -12px) rotate(-14deg) scale(1.05); }
+  100% { opacity: 0; transform: translate(-24px, -32px) rotate(-20deg) scale(0.8); }
+}
+@keyframes splashHeartSideR {
+  0%, 46% { opacity: 0; transform: translate(0, 10px) scale(0.3); }
+  60% { opacity: 0.95; transform: translate(14px, -14px) rotate(14deg) scale(1.08); }
+  100% { opacity: 0; transform: translate(24px, -34px) rotate(22deg) scale(0.8); }
+}
+.splash-badge {
+  display: inline-block;
+  padding: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4285f4, #9b72cb, #ec4899);
+  box-shadow: 0 6px 24px rgba(155, 114, 203, 0.35);
+  margin-bottom: 10px;
+}
+.splash-badge-inner {
+  padding: 9px 24px;
+  border-radius: 9999px;
+  background-color: #0b0b0f;
+  color: #f9fafb;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.splash-subtitle {
+  margin: 0 0 22px 0;
+  font-size: 0.92rem;
+  color: #d4d4d8;
+  opacity: 0;
+  animation: splashFadeUp 0.7s ease 0.45s forwards;
+}
+.splash-enter-btn {
+  padding: 11px 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(244, 114, 182, 0.55);
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.25), rgba(236, 72, 153, 0.28));
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+  opacity: 0;
+  animation: splashFadeUp 0.7s ease 0.85s forwards;
+}
+.splash-enter-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+}
+.splash-enter-btn:active {
+  transform: scale(0.96);
+}
+@keyframes splashFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+<body>
+
+<div id="splashScreenOverlay" class="splash-screen-overlay" role="dialog" aria-label="Tela de introdução">
+  <div class="splash-stage" aria-hidden="true">
+    <div class="splash-glow"></div>
+    <svg class="splash-heart h1" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="splash-heart h2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="splash-heart h3" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="splash-char girl" viewBox="0 0 64 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 28C11 33 9 44 12 54C16 57 22 57 26 53L28 32L18 28Z" fill="#09090b"/>
+      <path d="M22 25C15 29 13 40 16 50C20 52 25 51 28 48V28L22 25Z" fill="#18181b"/>
+      <path d="M24 50C24 44 30 41 37 41C43 41 47 45 47 51V58H24V50Z" fill="#ec4899"/>
+      <circle cx="35" cy="27" r="14" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+      <path d="M21 25C21 15 28 10 37 11C44 12 48 17 48 24C44 19 38 18 32 20C28 21 24 23 21 25Z" fill="#111114"/>
+      <path d="M21 15L15 11L17 19L21 15Z" fill="#f472b6"/>
+      <path d="M21 15L25 10L24 18L21 15Z" fill="#f472b6"/>
+      <circle cx="21" cy="15" r="2.2" fill="#fbcfe8"/>
+      <path d="M30 27.2C31.2 25.6 33.2 25.6 34.4 27.2" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M39 27.2C40.2 25.6 42.2 25.6 43.4 27.2" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
+      <ellipse class="splash-blush-pop" cx="29" cy="30.5" rx="2.6" ry="1.4" fill="#fb7185"/>
+      <ellipse class="splash-blush-pop" cx="43.5" cy="30.5" rx="2.6" ry="1.4" fill="#fb7185"/>
+      <path d="M36.5 31.5C37.8 30.8 39 31.3 38.5 32.3C39.2 32.8 38.3 33.8 36.8 33.2" stroke="#be123c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="splash-char boy" viewBox="0 0 64 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 51C17 45 21 41 27 41C34 41 40 44 40 50V58H17V51Z" fill="#3b82f6"/>
+      <circle cx="29" cy="27" r="14" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+      <path d="M15 24C15 14 22 9 31 10C39 10 44 16 43 25C40 20 35 18 29 18C24 18 19 20 15 24Z" fill="#1e293b"/>
+      <path d="M24 10L28 6L31 10L36 7L37 12" fill="#1e293b"/>
+      <path d="M21 27.2C22.2 25.7 24.2 25.7 25.4 27.2" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M30.5 27.2C31.7 25.7 33.7 25.7 34.9 27.2" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      <ellipse class="splash-blush-pop" cx="20.5" cy="30.5" rx="3" ry="1.6" fill="#fb7185"/>
+      <ellipse class="splash-blush-pop" cx="35" cy="30.5" rx="2.5" ry="1.3" fill="#fb7185"/>
+      <path d="M24.5 32.3C26.2 34.6 29.4 34.6 31.1 32.3" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="splash-badge">
+    <div class="splash-badge-inner">Assistente Terça-feira</div>
+  </div>
+  <p class="splash-subtitle">Olá meu amigão! Preparando tudo com carinho...</p>
+  <button type="button" class="splash-enter-btn" id="splashEnterBtn">Entrar agora</button>
+</div>
+
+<div class="header-top-container">
+<div class="header-bar">
+<div class="title-pill-wrapper">
+<!-- Personagem Menina saindo pela lateral esquerda atrás da borda colorida -->
+<svg class="header-character girl-left" viewBox="0 0 64 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- Cabelo traseiro longo preto -->
+<path d="M18 28C11 33 9 44 12 54C16 57 22 57 26 53L28 32L18 28Z" fill="#09090b"/>
+<path d="M22 25C15 29 13 40 16 50C20 52 25 51 28 48V28L22 25Z" fill="#18181b"/>
+<!-- Mãozinha segurando a borda da pílula -->
+<circle cx="48" cy="40" r="5.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+<!-- Ombro / Blusinha -->
+<path d="M24 50C24 44 30 41 37 41C43 41 47 45 47 51V58H24V50Z" fill="#ec4899"/>
+<!-- Rosto -->
+<circle cx="35" cy="27" r="14" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+<!-- Franja e cabelo lateral preto -->
+<path d="M21 25C21 15 28 10 37 11C44 12 48 17 48 24C44 19 38 18 32 20C28 21 24 23 21 25Z" fill="#111114"/>
+<!-- Laço rosa -->
+<path d="M21 15L15 11L17 19L21 15Z" fill="#f472b6"/>
+<path d="M21 15L25 10L24 18L21 15Z" fill="#f472b6"/>
+<circle cx="21" cy="15" r="2.2" fill="#fbcfe8"/>
+<!-- Olhos expressivos -->
+<circle cx="32" cy="27" r="2.1" fill="#1e1b4b"/>
+<circle cx="41" cy="27" r="2.1" fill="#1e1b4b"/>
+<circle cx="32.7" cy="26.3" r="0.7" fill="#ffffff"/>
+<circle cx="41.7" cy="26.3" r="0.7" fill="#ffffff"/>
+<!-- Bochechas e sorriso -->
+<ellipse cx="29" cy="30.5" rx="2.2" ry="1.2" fill="#fda4af" opacity="0.75"/>
+<ellipse cx="43.5" cy="30.5" rx="2.2" ry="1.2" fill="#fda4af" opacity="0.75"/>
+<path d="M34 32.5C35.5 34.2 38.5 34.2 40 32.5" stroke="#be123c" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
+
+<div class="title-pill">
+<h1>Assistente Terça-feira</h1>
+</div>
+
+<!-- Personagem Menino saindo pela lateral direita atrás da borda colorida -->
+<svg class="header-character boy-right" viewBox="0 0 64 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- Mãozinha segurando a borda da pílula -->
+<circle cx="16" cy="40" r="5.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+<!-- Ombro / Camiseta azul -->
+<path d="M17 51C17 45 21 41 27 41C34 41 40 44 40 50V58H17V51Z" fill="#3b82f6"/>
+<!-- Rosto -->
+<circle cx="29" cy="27" r="14" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+<!-- Cabelo estilizado do menino -->
+<path d="M15 24C15 14 22 9 31 10C39 10 44 16 43 25C40 20 35 18 29 18C24 18 19 20 15 24Z" fill="#1e293b"/>
+<path d="M24 10L28 6L31 10L36 7L37 12" fill="#1e293b"/>
+<!-- Olhos expressivos -->
+<circle cx="23" cy="27" r="2.1" fill="#0f172a"/>
+<circle cx="32" cy="27" r="2.1" fill="#0f172a"/>
+<circle cx="23.7" cy="26.3" r="0.7" fill="#ffffff"/>
+<circle cx="32.7" cy="26.3" r="0.7" fill="#ffffff"/>
+<!-- Bochechas e sorriso -->
+<ellipse cx="20.5" cy="30.5" rx="2.1" ry="1.1" fill="#fda4af" opacity="0.65"/>
+<ellipse cx="35" cy="30.5" rx="2.1" ry="1.1" fill="#fda4af" opacity="0.65"/>
+<path d="M24.5 32.5C26 34.3 29 34.3 30.5 32.5" stroke="#9a3412" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
+</div>
+
+<button type="button" class="settings-btn" id="openSettingsModal" onclick="abrirModalConfiguracoes(event)" aria-label="Menu de configurações de voz">
+<svg viewBox="0 0 24 24" width="22" height="22">
+<path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+</svg>
+</button>
+</div>
+
+<div class="container-glow-frame">
+<div class="container">
+<div class="controle-voz">
+<label for="seletorVozes">Voz do Assistente:</label>
+<select id="seletorVozes">
+<option value="">Carregando vozes...</option>
+</select>
+</div>
+
+<div class="status-aviso" id="statusAviso"></div>
+
+<div class="caixa-mensagens" id="caixaMensagens">
+<div class="message assistant">Olá meu amigão! Digite na barra abaixo, toque em uma sugestão ou segure o microfone à direita para conversar.</div>
+</div>
+</div>
+</div>
+
+<div class="quick-phrases-wrapper" aria-label="Frases prontas">
+<button type="button" class="quick-phrase-btn" data-prompt="Olá meu amigo, tudo bem?">Olá meu amigo!</button>
+<button type="button" class="quick-phrase-btn" data-prompt="Que horas são agora?">Que horas são?</button>
+<button type="button" class="quick-phrase-btn" data-prompt="Que dia é hoje?">Data de hoje</button>
+<button type="button" class="quick-phrase-btn" data-prompt="Abrir diário compartilhado">Diário compartilhado</button>
+<button type="button" class="quick-phrase-btn" data-prompt="Conectar parceira no diário">Conectar parceira</button>
+</div>
+</div>
+
+<!-- Modal de Configurações de Voz -->
+<div class="modal-overlay" id="settingsModalOverlay">
+<div class="modal-card">
+<div class="modal-header">
+<h2>Configurações de Voz</h2>
+<button type="button" class="modal-close-btn" id="closeSettingsModal" onclick="fecharModalConfiguracoes(event)" aria-label="Fechar">
+<svg viewBox="0 0 24 24" width="20" height="20">
+<path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+</svg>
+</button>
+</div>
+<div class="modal-body">
+<div class="config-grupo">
+<label for="modalSeletorVozes">Selecionar Voz:</label>
+<select id="modalSeletorVozes">
+<option value="">Carregando vozes...</option>
+</select>
+</div>
+<div class="config-grupo">
+<label for="rangeVelocidade">Velocidade da Fala: <span id="valVelocidade">1.0x</span></label>
+<input type="range" id="rangeVelocidade" min="0.5" max="2.0" step="0.1" value="1.0" />
+</div>
+<div class="config-grupo">
+<label for="rangeTom">Tom (Pitch): <span id="valTom">1.0</span></label>
+<input type="range" id="rangeTom" min="0.5" max="1.5" step="0.1" value="1.0" />
+</div>
+</div>
+<div class="modal-footer">
+<button type="button" class="modal-btn secundario" id="btnTestarVoz">Testar Voz</button>
+<button type="button" class="modal-btn primario" id="btnSalvarConfig">Salvar</button>
+</div>
+</div>
+</div>
+
+<!-- Modal do Diário Compartilhado com Animação 3D -->
+<div class="modal-overlay" id="diaryModalOverlay">
+<div class="diary-scene-wrapper">
+<div class="diary-scene" id="diaryScene">
+<div class="diary-book-3d closed" id="diaryBook3d">
+<!-- Capa Frontal 3D -->
+<div class="diary-front-cover" id="diaryFrontCover">
+<div class="diary-cover-emblem">
+<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div class="diary-cover-title">Diário Compartilhado</div>
+<div class="diary-cover-subtitle">Nossa História • Sincronizado</div>
+</div>
+
+<!-- Página Interna -->
+<div class="diary-inside-page">
+<div class="diary-page-header">
+<div class="diary-page-title-group">
+<h2 class="diary-page-title">Diário Compartilhado</h2>
+<div class="diary-page-meta">
+<span class="diary-sync-dot" id="diarySyncDot"></span>
+<span id="diarySyncSubtitle">Sincronizado • Você &amp; Parceira</span>
+</div>
+</div>
+<div class="diary-header-actions">
+<button type="button" class="diary-connect-pill-btn" id="openSyncModalBtn" onclick="abrirModalSincronizacao('convite', event)" title="Conectar parceira via convite ou nuvem">
+♥ Conectar
+</button>
+<button type="button" class="modal-close-btn" id="closeDiaryModal" onclick="fecharDiario3D(event)" aria-label="Fechar diário">
+<svg viewBox="0 0 24 24" width="20" height="20">
+<path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+</svg>
+</button>
+</div>
+</div>
+
+
+<!-- Contador de Tempo de Relacionamento (Tempo Juntos) -->
+<div class="diary-relationship-card" id="diaryRelationshipCard">
+<div class="diary-rel-top">
+<span class="diary-rel-title">♥ Tempo Juntos</span>
+<button type="button" class="diary-rel-edit-btn" id="toggleRelDateBtn">Definir data</button>
+</div>
+<div class="diary-rel-grid" aria-live="polite">
+<div class="diary-rel-unit">
+<span class="diary-rel-num" id="relYearsVal">0</span>
+<span class="diary-rel-lbl" id="relYearsLbl">Anos</span>
+</div>
+<div class="diary-rel-unit">
+<span class="diary-rel-num" id="relMonthsVal">0</span>
+<span class="diary-rel-lbl" id="relMonthsLbl">Meses</span>
+</div>
+<div class="diary-rel-unit">
+<span class="diary-rel-num" id="relDaysVal">0</span>
+<span class="diary-rel-lbl" id="relDaysLbl">Dias</span>
+</div>
+<div class="diary-rel-unit">
+<span class="diary-rel-num" id="relClockVal">00:00:00</span>
+<span class="diary-rel-lbl">H:M:S</span>
+</div>
+</div>
+<div class="diary-rel-sub" id="relSummaryText">Desde 15/12/2026 • 0 dias completos juntos</div>
+<div class="diary-rel-editor" id="diaryRelEditor">
+<input type="date" id="relStartDateInput" aria-label="Data de início do relacionamento" />
+<button type="button" class="diary-rel-save-btn" id="saveRelDateBtn">Salvar</button>
+</div>
+</div>
+
+<div class="diary-entries-list" id="diaryEntriesList"></div>
+
+<form class="diary-new-entry-box" id="diaryEntryForm">
+<input type="text" id="diaryInput" placeholder="Escrever momento no diário..." autocomplete="off" />
+<button type="submit" class="diary-add-btn" id="diaryAddBtn">Salvar</button>
+</form>
+</div>
+
+<!-- Capa Traseira -->
+<div class="diary-back-cover"></div>
+</div>
+</div>
+<span class="diary-hint-pill" id="diaryHintPill">Toque fora ou no X para fechar o diário</span>
+</div>
+</div>
+
+<!-- Modal de Autenticação, Convite e Sincronização em Tempo Real -->
+<div class="modal-overlay" id="syncModalOverlay">
+<div class="modal-card">
+<div class="modal-header">
+<h2>Conexão &amp; Banco em Tempo Real</h2>
+<button type="button" class="modal-close-btn" id="closeSyncModal" aria-label="Fechar">
+<svg viewBox="0 0 24 24" width="20" height="20">
+<path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+</svg>
+</button>
+</div>
+
+<div class="sync-tabs">
+<button type="button" class="sync-tab-btn ativo" data-sync-tab="convite">Convite &amp; Vínculo</button>
+<button type="button" class="sync-tab-btn" data-sync-tab="conta">Sua Conta</button>
+<button type="button" class="sync-tab-btn" data-sync-tab="nuvem">Banco Nuvem</button>
+</div>
+
+<div class="sync-feedback" id="syncFeedback"></div>
+
+<!-- Aba 1: Convite & Vínculo -->
+<div class="sync-panel ativo" id="syncPanelConvite">
+<div class="sync-status-card">
+<div class="sync-status-row">
+<span>Status da Sala:</span>
+<strong id="syncModeLabel" style="color:#6ee7b7;">Tempo Real Local/Abas</strong>
+</div>
+<div class="sync-status-row">
+<span>Usuário Autenticado:</span>
+<strong id="syncCurrentUserLabel">Você (Joaovic)</strong>
+</div>
+<div class="sync-status-row">
+<span>Parceira Conectada:</span>
+<strong id="syncPartnerLabel" style="color:#fbbf24;">Aguardando convite</strong>
+</div>
+</div>
+
+<div class="invite-code-box">
+<span class="invite-code-label">Código de Convite do Diário</span>
+<div class="invite-code-value" id="inviteCodeDisplay">AMOR-0000</div>
+<div class="invite-btn-row">
+<button type="button" class="invite-action-btn" id="btnCopyCode">Copiar Código</button>
+<button type="button" class="invite-action-btn destaque" id="btnCopyInviteLink">Copiar Link</button>
+<button type="button" class="invite-action-btn" id="btnRegenerateCode">Gerar Novo Código</button>
+</div>
+</div>
+
+<div class="sync-divider">OU ENTRAR COM CÓDIGO DA PARCEIRA</div>
+
+<div class="config-grupo">
+<label for="partnerCodeInput">Inserir Código ou Link de Convite:</label>
+<div style="display:flex; gap:8px;">
+<input type="text" id="partnerCodeInput" placeholder="Ex: AMOR-4829 ou link..." autocomplete="off" />
+<button type="button" class="modal-btn primario" id="btnJoinPartnerRoom">Conectar</button>
+</div>
+</div>
+</div>
+
+<!-- Aba 2: Conta & Identidade -->
+<div class="sync-panel" id="syncPanelConta">
+<p class="sync-helper-text">
+Defina seu nome de exibição e autentique sua sessão para identificar quem escreveu cada página no diário compartilhado.
+</p>
+<div class="config-grupo">
+<label for="authDisplayNameInput">Seu Nome no Diário:</label>
+<input type="text" id="authDisplayNameInput" placeholder="Ex: Joaovic" />
+</div>
+<div class="config-grupo">
+<label for="authEmailInput">E-mail de Autenticação:</label>
+<input type="email" id="authEmailInput" placeholder="voce@exemplo.com" />
+</div>
+<div class="config-grupo">
+<label for="authPasswordInput">Senha (para login Firebase Auth):</label>
+<input type="password" id="authPasswordInput" placeholder="••••••••" />
+</div>
+<div class="modal-footer" style="justify-content:space-between;">
+<button type="button" class="modal-btn secundario" id="btnGuestLogin">Entrar como Convidado</button>
+<button type="button" class="modal-btn primario" id="btnSaveAuthProfile">Autenticar / Salvar Perfil</button>
+</div>
+</div>
+
+<!-- Aba 3: Banco Nuvem Firebase Realtime Database -->
+<div class="sync-panel" id="syncPanelNuvem">
+<p class="sync-helper-text">
+Conecte um projeto Firebase (Authentication + Realtime Database) para sincronizar mensagens instantaneamente entre celulares diferentes pela internet. Sem Firebase, o app já sincroniza em tempo real entre abas/janelas locais e gera links compartilháveis.
+</p>
+<div class="config-grupo">
+<label for="fbApiKeyInput">Firebase API Key:</label>
+<input type="text" id="fbApiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+</div>
+<div class="config-grupo">
+<label for="fbDbUrlInput">Realtime Database URL:</label>
+<input type="text" id="fbDbUrlInput" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" autocomplete="off" />
+</div>
+<div class="config-grupo">
+<label for="fbProjectIdInput">Project ID:</label>
+<input type="text" id="fbProjectIdInput" placeholder="seu-projeto-id" autocomplete="off" />
+</div>
+<div class="modal-footer" style="justify-content:space-between;">
+<button type="button" class="modal-btn secundario" id="btnDisconnectCloud">Desconectar</button>
+<button type="button" class="modal-btn primario" id="btnConnectCloud">Conectar Banco</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Dock Inferior -->
+<div class="bottom-dock">
+<!-- Botão do Diário Compartilhado no canto inferior direito acima do microfone -->
+<div class="diary-fab-anchor">
+<button type="button" class="diary-fab-btn" id="openDiaryBtn" onclick="abrirDiario3D(event)" aria-label="Abrir Diário Compartilhado">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+<line x1="8" y1="7" x2="16" y2="7"></line>
+<line x1="8" y1="11" x2="14" y2="11"></line>
+</svg>
+<span class="diary-badge" id="diaryBadge">2</span>
+</button>
+</div>
+
+<span class="voice-hint" id="voiceHint">Segure o microfone para falar</span>
+<div class="input-bar-wrapper">
+<div class="text-input-pill">
+<div class="text-input-box">
+<input type="text" id="campoTexto" placeholder="Digite ou pergunte algo..." autocomplete="off" />
+<button type="button" class="send-text-btn" id="btnEnviarTexto" aria-label="Enviar">
+<svg viewBox="0 0 24 24" width="18" height="18">
+<path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+</svg>
+</button>
+</div>
+</div>
+<button type="button" class="voice-circle-btn" id="voiceModeBtn" aria-label="Falar">
+<svg viewBox="0 0 24 24" width="24" height="24">
+<path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+</svg>
+</button>
+</div>
+</div>
+
+<script>
+const voiceModeBtn = document.getElementById('voiceModeBtn');
+const voiceHint = document.getElementById('voiceHint');
+const caixaMensagens = document.getElementById('caixaMensagens');
+const statusAviso = document.getElementById('statusAviso');
+const seletorVozes = document.getElementById('seletorVozes');
+const modalSeletorVozes = document.getElementById('modalSeletorVozes');
+const campoTexto = document.getElementById('campoTexto');
+const btnEnviarTexto = document.getElementById('btnEnviarTexto');
+const openSettingsModal = document.getElementById('openSettingsModal');
+const closeSettingsModal = document.getElementById('closeSettingsModal');
+const settingsModalOverlay = document.getElementById('settingsModalOverlay');
+const rangeVelocidade = document.getElementById('rangeVelocidade');
+const valVelocidade = document.getElementById('valVelocidade');
+const rangeTom = document.getElementById('rangeTom');
+const valTom = document.getElementById('valTom');
+const btnTestarVoz = document.getElementById('btnTestarVoz');
+const btnSalvarConfig = document.getElementById('btnSalvarConfig');
+const quickPhraseBtns = document.querySelectorAll('.quick-phrase-btn');
+
+// Elementos do Diário Compartilhado 3D
+const openDiaryBtn = document.getElementById('openDiaryBtn');
+const diaryBadge = document.getElementById('diaryBadge');
+const diaryModalOverlay = document.getElementById('diaryModalOverlay');
+const diaryBook3d = document.getElementById('diaryBook3d');
+const diaryFrontCover = document.getElementById('diaryFrontCover');
+const closeDiaryModal = document.getElementById('closeDiaryModal');
+const diaryEntriesList = document.getElementById('diaryEntriesList');
+const diaryEntryForm = document.getElementById('diaryEntryForm');
+const diaryInput = document.getElementById('diaryInput');
+const diaryAddBtn = document.getElementById('diaryAddBtn');
+const diarySyncDot = document.getElementById('diarySyncDot');
+const diarySyncSubtitle = document.getElementById('diarySyncSubtitle');
+
+const toggleRelDateBtn = document.getElementById('toggleRelDateBtn');
+const diaryRelEditor = document.getElementById('diaryRelEditor');
+const relStartDateInput = document.getElementById('relStartDateInput');
+const saveRelDateBtn = document.getElementById('saveRelDateBtn');
+const relYearsVal = document.getElementById('relYearsVal');
+const relYearsLbl = document.getElementById('relYearsLbl');
+const relMonthsVal = document.getElementById('relMonthsVal');
+const relMonthsLbl = document.getElementById('relMonthsLbl');
+const relDaysVal = document.getElementById('relDaysVal');
+const relDaysLbl = document.getElementById('relDaysLbl');
+const relClockVal = document.getElementById('relClockVal');
+const relSummaryText = document.getElementById('relSummaryText');
+
+
+// Elementos do Sistema de Convite, Autenticação e Sincronização em Tempo Real
+const openSyncModalBtn = document.getElementById('openSyncModalBtn');
+const syncModalOverlay = document.getElementById('syncModalOverlay');
+const closeSyncModal = document.getElementById('closeSyncModal');
+const syncTabBtns = document.querySelectorAll('.sync-tab-btn');
+const syncFeedback = document.getElementById('syncFeedback');
+const syncModeLabel = document.getElementById('syncModeLabel');
+const syncCurrentUserLabel = document.getElementById('syncCurrentUserLabel');
+const syncPartnerLabel = document.getElementById('syncPartnerLabel');
+const inviteCodeDisplay = document.getElementById('inviteCodeDisplay');
+const btnCopyCode = document.getElementById('btnCopyCode');
+const btnCopyInviteLink = document.getElementById('btnCopyInviteLink');
+const btnRegenerateCode = document.getElementById('btnRegenerateCode');
+const partnerCodeInput = document.getElementById('partnerCodeInput');
+const btnJoinPartnerRoom = document.getElementById('btnJoinPartnerRoom');
+const authDisplayNameInput = document.getElementById('authDisplayNameInput');
+const authEmailInput = document.getElementById('authEmailInput');
+const authPasswordInput = document.getElementById('authPasswordInput');
+const btnGuestLogin = document.getElementById('btnGuestLogin');
+const btnSaveAuthProfile = document.getElementById('btnSaveAuthProfile');
+const fbApiKeyInput = document.getElementById('fbApiKeyInput');
+const fbDbUrlInput = document.getElementById('fbDbUrlInput');
+const fbProjectIdInput = document.getElementById('fbProjectIdInput');
+const btnDisconnectCloud = document.getElementById('btnDisconnectCloud');
+const btnConnectCloud = document.getElementById('btnConnectCloud');
+
+const DIARY_STORAGE_PREFIX = 'assistente_terca_feira_diario_sala_';
+const SYNC_STATE_KEY = 'assistente_terca_feira_sync_state_v7';
+
+function gerarCodigoSala() {
+const num = Math.floor(1000 + Math.random() * 9000);
+return 'AMOR-' + num;
+}
+
+function carregarEstadoSync() {
+const padrao = {
+roomCode: gerarCodigoSala(),
+userId: 'usr_' + Math.random().toString(36).slice(2, 10),
+userName: 'Joaovic',
+userEmail: '',
+isAuthenticated: true,
+partnerName: '',
+relationshipStartDate: '2026-12-15',
+cloudConfig: null
+};
+try {
+const salvo = localStorage.getItem(SYNC_STATE_KEY);
+if (salvo) {
+const parsed = JSON.parse(salvo);
+return { ...padrao, ...parsed };
+}
+} catch (_) {}
+return padrao;
+}
+
+let syncState = carregarEstadoSync();
+
+function salvarEstadoSync() {
+try {
+localStorage.setItem(SYNC_STATE_KEY, JSON.stringify(syncState));
+} catch (_) {}
+}
+
+function extrairCodigoDeTexto(valor) {
+if (!valor) return '';
+const limpo = valor.trim();
+try {
+if (limpo.includes('http://') || limpo.includes('https://') || limpo.includes('sala=')) {
+const url = new URL(limpo.startsWith('http') ? limpo : 'https://app.local/?' + limpo.replace(/^\?/, ''));
+const salaParam = url.searchParams.get('sala') || url.searchParams.get('convite');
+if (salaParam) return salaParam.trim().toUpperCase();
+}
+} catch (_) {}
+const match = limpo.toUpperCase().match(/AMOR-[A-Z0-9]{4,8}/);
+if (match) return match[0];
+return limpo.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 14);
+}
+
+// Verifica se a URL possui ?sala=AMOR-XXXX&parceiro=Nome
+(function processarParametrosConviteUrl() {
+try {
+const params = new URLSearchParams(window.location.search);
+const salaUrl = params.get('sala') || params.get('convite');
+const autorUrl = params.get('de');
+const cfgUrl = params.get('cfg');
+const inicioUrl = params.get('inicio');
+if (inicioUrl && /^\d{4}-\d{2}-\d{2}$/.test(inicioUrl)) {
+syncState.relationshipStartDate = inicioUrl;
+}
+if (cfgUrl) {
+try {
+const decoded = JSON.parse(atob(cfgUrl));
+if (decoded && decoded.databaseURL) {
+syncState.cloudConfig = decoded;
+}
+} catch (_) {}
+}
+if (salaUrl) {
+const codigo = extrairCodigoDeTexto(salaUrl);
+if (codigo) {
+syncState.roomCode = codigo;
+if (autorUrl && autorUrl !== syncState.userName) {
+syncState.partnerName = autorUrl;
+} else if (!syncState.partnerName) {
+syncState.partnerName = 'Parceira conectada';
+}
+salvarEstadoSync();
+}
+}
+} catch (_) {}
+})();
+
+const entradasPadraoDiario = [
+{
+id: 1,
+autor: 'Terça-feira',
+autorId: 'system_terca',
+data: '15 Dez • Hoje',
+texto: 'A verdadeira amizade e parceria se constroem nos pequenos detalhes e na partilha diária de momentos simples.',
+curtidas: 2,
+curtido: true
+},
+{
+id: 2,
+autor: syncState.userName || 'Você',
+autorId: syncState.userId,
+data: '15 Dez • Hoje',
+texto: 'Criamos a versão v9 com personagens no cabeçalho, contador de tempo juntos, sincronização Firebase e cliques/z-index 100% corrigidos!',
+curtidas: 1,
+curtido: false
+}
+];
+
+function chaveStorageSalaAtual() {
+return DIARY_STORAGE_PREFIX + syncState.roomCode;
+}
+
+function carregarEntradasDiario() {
+try {
+const salvo = localStorage.getItem(chaveStorageSalaAtual());
+if (salvo) {
+const parsed = JSON.parse(salvo);
+if (Array.isArray(parsed) && parsed.length > 0) {
+return parsed;
+}
+}
+} catch (_) {}
+return entradasPadraoDiario.map((item) => ({ ...item }));
+}
+
+let entradasDiario = carregarEntradasDiario();
+
+// Canal de sincronização em tempo real entre abas/janelas locais (BroadcastChannel + storage event)
+let broadcastChannel = null;
+function iniciarCanalLocal() {
+if (broadcastChannel) {
+try { broadcastChannel.close(); } catch (_) {}
+}
+if ('BroadcastChannel' in window) {
+broadcastChannel = new BroadcastChannel('diario_terca_feira_' + syncState.roomCode);
+broadcastChannel.onmessage = (event) => {
+const msg = event.data;
+if (!msg || msg.roomCode !== syncState.roomCode) return;
+if (msg.type === 'SYNC_ENTRIES' && Array.isArray(msg.entries)) {
+entradasDiario = msg.entries;
+if (msg.senderName && msg.senderId !== syncState.userId && !syncState.partnerName) {
+syncState.partnerName = msg.senderName;
+salvarEstadoSync();
+atualizarUISincronizacao();
+}
+salvarEntradasLocalmente(false);
+renderizarEntradasDiario();
+} else if (msg.type === 'SYNC_REL_DATE' && msg.relationshipStartDate) {
+syncState.relationshipStartDate = msg.relationshipStartDate;
+salvarEstadoSync();
+atualizarContadorRelacionamento();
+} else if (msg.type === 'PARTNER_JOINED' && msg.senderId !== syncState.userId) {
+syncState.partnerName = msg.senderName || 'Parceira';
+salvarEstadoSync();
+atualizarUISincronizacao();
+mostrarFeedbackSync(syncState.partnerName + ' entrou na sala ' + syncState.roomCode + '!');
+}
+};
+}
+}
+
+window.addEventListener('storage', (e) => {
+if (e.key === chaveStorageSalaAtual() && e.newValue) {
+try {
+const atualizadas = JSON.parse(e.newValue);
+if (Array.isArray(atualizadas)) {
+entradasDiario = atualizadas;
+renderizarEntradasDiario();
+}
+} catch (_) {}
+}
+});
+
+// Sincronização em nuvem via Firebase Realtime Database REST + Polling / SSE
+let cloudEventSource = null;
+let cloudPollTimer = null;
+let firebaseIdToken = '';
+
+function pararSincronizacaoNuvem() {
+if (cloudEventSource) {
+try { cloudEventSource.close(); } catch (_) {}
+cloudEventSource = null;
+}
+if (cloudPollTimer) {
+clearInterval(cloudPollTimer);
+cloudPollTimer = null;
+}
+}
+
+async function autenticarFirebaseRest(email, password) {
+if (!syncState.cloudConfig || !syncState.cloudConfig.apiKey) return;
+try {
+if (email && password) {
+let resp = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(syncState.cloudConfig.apiKey), {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ email, password, returnSecureToken: true })
+});
+if (!resp.ok) {
+resp = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + encodeURIComponent(syncState.cloudConfig.apiKey), {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ email, password, returnSecureToken: true })
+});
+}
+if (resp.ok) {
+const data = await resp.json();
+firebaseIdToken = data.idToken || '';
+if (data.localId) syncState.userId = data.localId;
+}
+} else {
+const respAnon = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + encodeURIComponent(syncState.cloudConfig.apiKey), {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ returnSecureToken: true })
+});
+if (respAnon.ok) {
+const data = await respAnon.json();
+firebaseIdToken = data.idToken || '';
+}
+}
+} catch (_) {}
+}
+
+function urlSalaFirebase() {
+if (!syncState.cloudConfig || !syncState.cloudConfig.databaseURL) return '';
+const base = syncState.cloudConfig.databaseURL.replace(/\/+$/, '');
+const authQuery = firebaseIdToken ? '?auth=' + encodeURIComponent(firebaseIdToken) : '';
+return base + '/diarios_compartilhados/' + encodeURIComponent(syncState.roomCode) + '.json' + authQuery;
+}
+
+async function enviarParaNuvemFirebase() {
+const url = urlSalaFirebase();
+if (!url) return;
+try {
+await fetch(url, {
+method: 'PUT',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+roomCode: syncState.roomCode,
+updatedAt: Date.now(),
+updatedBy: syncState.userName,
+members: {
+[syncState.userId]: syncState.userName
+},
+relationshipStartDate: syncState.relationshipStartDate || '2026-12-15',
+entries: entradasDiario
+})
+});
+} catch (_) {}
+}
+
+async function buscarDaNuvemFirebase() {
+const url = urlSalaFirebase();
+if (!url) return;
+try {
+const resp = await fetch(url);
+if (!resp.ok) return;
+const data = await resp.json();
+if (!data) {
+await enviarParaNuvemFirebase();
+return;
+}
+if (data.members && typeof data.members === 'object') {
+const outroNome = Object.entries(data.members).find(([id, nome]) => id !== syncState.userId && nome);
+if (outroNome && outroNome[1] !== syncState.partnerName) {
+syncState.partnerName = String(outroNome[1]);
+salvarEstadoSync();
+atualizarUISincronizacao();
+}
+}
+if (data.relationshipStartDate && data.relationshipStartDate !== syncState.relationshipStartDate) {
+syncState.relationshipStartDate = String(data.relationshipStartDate);
+salvarEstadoSync();
+atualizarContadorRelacionamento();
+}
+if (Array.isArray(data.entries) && data.entries.length > 0) {
+const atualStr = JSON.stringify(entradasDiario);
+const remotoStr = JSON.stringify(data.entries);
+if (atualStr !== remotoStr) {
+entradasDiario = data.entries;
+salvarEntradasLocalmente(false);
+renderizarEntradasDiario();
+}
+}
+} catch (_) {}
+}
+
+async function iniciarSincronizacaoNuvem() {
+pararSincronizacaoNuvem();
+if (!syncState.cloudConfig || !syncState.cloudConfig.databaseURL) return;
+await autenticarFirebaseRest(syncState.userEmail, authPasswordInput.value);
+await buscarDaNuvemFirebase();
+cloudPollTimer = setInterval(buscarDaNuvemFirebase, 3500);
+}
+
+function salvarEntradasLocalmente(propagar = true) {
+try {
+localStorage.setItem(chaveStorageSalaAtual(), JSON.stringify(entradasDiario));
+} catch (_) {}
+if (propagar) {
+if (broadcastChannel) {
+try {
+broadcastChannel.postMessage({
+type: 'SYNC_ENTRIES',
+roomCode: syncState.roomCode,
+senderId: syncState.userId,
+senderName: syncState.userName,
+entries: entradasDiario
+});
+} catch (_) {}
+}
+if (syncState.cloudConfig && syncState.cloudConfig.databaseURL) {
+enviarParaNuvemFirebase();
+}
+}
+}
+
+function atualizarUISincronizacao() {
+inviteCodeDisplay.textContent = syncState.roomCode;
+authDisplayNameInput.value = syncState.userName || 'Joaovic';
+authEmailInput.value = syncState.userEmail || '';
+syncCurrentUserLabel.textContent = (syncState.userName || 'Você') + (syncState.userEmail ? ' (' + syncState.userEmail + ')' : '');
+
+const temNuvem = Boolean(syncState.cloudConfig && syncState.cloudConfig.databaseURL);
+if (temNuvem) {
+syncModeLabel.textContent = 'Nuvem Firebase Tempo Real';
+syncModeLabel.style.color = '#38bdf8';
+diarySyncDot.classList.add('cloud');
+fbApiKeyInput.value = syncState.cloudConfig.apiKey || '';
+fbDbUrlInput.value = syncState.cloudConfig.databaseURL || '';
+fbProjectIdInput.value = syncState.cloudConfig.projectId || '';
+} else {
+syncModeLabel.textContent = 'Tempo Real Local/Abas';
+syncModeLabel.style.color = '#6ee7b7';
+diarySyncDot.classList.remove('cloud');
+}
+
+if (syncState.partnerName) {
+syncPartnerLabel.textContent = syncState.partnerName + ' (Conectada)';
+syncPartnerLabel.style.color = '#6ee7b7';
+diarySyncSubtitle.textContent = 'Sala ' + syncState.roomCode + ' • Você & ' + syncState.partnerName;
+} else {
+syncPartnerLabel.textContent = 'Aguardando convite';
+syncPartnerLabel.style.color = '#fbbf24';
+diarySyncSubtitle.textContent = 'Sala ' + syncState.roomCode + ' • Aguardando parceira';
+}
+}
+
+function mostrarFeedbackSync(mensagem, erro = false) {
+syncFeedback.textContent = mensagem;
+syncFeedback.className = 'sync-feedback visivel' + (erro ? ' erro' : '');
+setTimeout(() => {
+syncFeedback.className = 'sync-feedback';
+}, 3800);
+}
+
+function gerarLinkConvite() {
+const baseUrl = window.location.href.split('?')[0].split('#')[0];
+const params = new URLSearchParams();
+params.set('sala', syncState.roomCode);
+params.set('de', syncState.userName || 'Joaovic');
+if (syncState.relationshipStartDate) {
+params.set('inicio', syncState.relationshipStartDate);
+}
+if (syncState.cloudConfig && syncState.cloudConfig.databaseURL) {
+try {
+params.set('cfg', btoa(JSON.stringify(syncState.cloudConfig)));
+} catch (_) {}
+}
+return baseUrl + '?' + params.toString();
+}
+
+async function copiarTextoSeguro(texto, msgSucesso) {
+try {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+await navigator.clipboard.writeText(texto);
+mostrarFeedbackSync(msgSucesso);
+return;
+}
+} catch (_) {}
+const temp = document.createElement('textarea');
+temp.value = texto;
+temp.style.position = 'fixed';
+temp.style.opacity = '0';
+document.body.appendChild(temp);
+temp.select();
+try {
+document.execCommand('copy');
+mostrarFeedbackSync(msgSucesso);
+} catch (_) {
+mostrarFeedbackSync('Código da sala: ' + texto);
+}
+document.body.removeChild(temp);
+}
+
+function abrirModalSincronizacao(aba = 'convite', e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+try { atualizarUISincronizacao(); } catch (_) {}
+syncTabBtns.forEach((btn) => {
+btn.classList.toggle('ativo', btn.getAttribute('data-sync-tab') === aba);
+});
+const pConvite = document.getElementById('syncPanelConvite');
+const pConta = document.getElementById('syncPanelConta');
+const pNuvem = document.getElementById('syncPanelNuvem');
+if (pConvite) pConvite.classList.toggle('ativo', aba === 'convite');
+if (pConta) pConta.classList.toggle('ativo', aba === 'conta');
+if (pNuvem) pNuvem.classList.toggle('ativo', aba === 'nuvem');
+if (syncModalOverlay) {
+syncModalOverlay.style.display = 'flex';
+syncModalOverlay.classList.add('ativo');
+}
+}
+
+function fecharModalSincronizacao(e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+if (syncModalOverlay) {
+syncModalOverlay.classList.remove('ativo');
+syncModalOverlay.style.display = 'none';
+}
+}
+
+if (openSyncModalBtn) {
+openSyncModalBtn.addEventListener('click', (e) => abrirModalSincronizacao('convite', e));
+openSyncModalBtn.addEventListener('touchend', (e) => abrirModalSincronizacao('convite', e), { passive: false });
+}
+
+if (closeSyncModal) {
+closeSyncModal.addEventListener('click', fecharModalSincronizacao);
+closeSyncModal.addEventListener('touchend', fecharModalSincronizacao, { passive: false });
+}
+
+if (syncModalOverlay) {
+syncModalOverlay.addEventListener('click', (e) => {
+if (e.target === syncModalOverlay) {
+fecharModalSincronizacao(e);
+}
+});
+}
+
+syncTabBtns.forEach((btn) => {
+btn.addEventListener('click', () => {
+const alvo = btn.getAttribute('data-sync-tab');
+abrirModalSincronizacao(alvo);
+});
+});
+
+btnCopyCode.addEventListener('click', () => {
+copiarTextoSeguro(syncState.roomCode, 'Código ' + syncState.roomCode + ' copiado!');
+});
+
+btnCopyInviteLink.addEventListener('click', () => {
+const link = gerarLinkConvite();
+copiarTextoSeguro(link, 'Link de convite copiado! Envie para sua parceira.');
+});
+
+btnRegenerateCode.addEventListener('click', () => {
+syncState.roomCode = gerarCodigoSala();
+syncState.partnerName = '';
+salvarEstadoSync();
+entradasDiario = carregarEntradasDiario();
+salvarEntradasLocalmente(true);
+iniciarCanalLocal();
+if (syncState.cloudConfig) iniciarSincronizacaoNuvem();
+atualizarUISincronizacao();
+renderizarEntradasDiario();
+mostrarFeedbackSync('Novo código gerado: ' + syncState.roomCode);
+});
+
+btnJoinPartnerRoom.addEventListener('click', () => {
+const codigo = extrairCodigoDeTexto(partnerCodeInput.value);
+if (!codigo || codigo.length < 4) {
+mostrarFeedbackSync('Informe um código de convite válido (ex: AMOR-4829).', true);
+return;
+}
+syncState.roomCode = codigo;
+if (!syncState.partnerName) {
+syncState.partnerName = 'Parceira conectada';
+}
+salvarEstadoSync();
+entradasDiario = carregarEntradasDiario();
+iniciarCanalLocal();
+if (broadcastChannel) {
+try {
+broadcastChannel.postMessage({
+type: 'PARTNER_JOINED',
+roomCode: syncState.roomCode,
+senderId: syncState.userId,
+senderName: syncState.userName
+});
+} catch (_) {}
+}
+if (syncState.cloudConfig) {
+iniciarSincronizacaoNuvem();
+}
+atualizarUISincronizacao();
+renderizarEntradasDiario();
+partnerCodeInput.value = '';
+mostrarFeedbackSync('Conectado à sala ' + syncState.roomCode + ' com sucesso!');
+});
+
+btnSaveAuthProfile.addEventListener('click', async () => {
+const nome = authDisplayNameInput.value.trim() || 'Joaovic';
+const email = authEmailInput.value.trim();
+syncState.userName = nome;
+syncState.userEmail = email;
+syncState.isAuthenticated = true;
+salvarEstadoSync();
+if (syncState.cloudConfig) {
+await iniciarSincronizacaoNuvem();
+}
+atualizarUISincronizacao();
+mostrarFeedbackSync('Perfil autenticado como "' + nome + '"!');
+});
+
+btnGuestLogin.addEventListener('click', () => {
+const nomeConvidado = authDisplayNameInput.value.trim() || 'Convidado(a)';
+syncState.userName = nomeConvidado;
+syncState.userEmail = '';
+syncState.isAuthenticated = true;
+salvarEstadoSync();
+atualizarUISincronizacao();
+mostrarFeedbackSync('Sessão ativa como "' + nomeConvidado + '".');
+});
+
+btnConnectCloud.addEventListener('click', async () => {
+const apiKey = fbApiKeyInput.value.trim();
+const databaseURL = fbDbUrlInput.value.trim();
+const projectId = fbProjectIdInput.value.trim();
+if (!databaseURL || !databaseURL.startsWith('https://')) {
+mostrarFeedbackSync('Informe uma Realtime Database URL válida (https://...).', true);
+return;
+}
+syncState.cloudConfig = { apiKey, databaseURL, projectId };
+salvarEstadoSync();
+atualizarUISincronizacao();
+await iniciarSincronizacaoNuvem();
+mostrarFeedbackSync('Banco Firebase conectado em tempo real na sala ' + syncState.roomCode + '!');
+});
+
+btnDisconnectCloud.addEventListener('click', () => {
+syncState.cloudConfig = null;
+firebaseIdToken = '';
+pararSincronizacaoNuvem();
+salvarEstadoSync();
+atualizarUISincronizacao();
+mostrarFeedbackSync('Banco em nuvem desconectado. Modo local ativo.');
+});
+
+function renderizarEntradasDiario() {
+diaryEntriesList.innerHTML = '';
+entradasDiario.forEach((item) => {
+const card = document.createElement('div');
+card.className = 'diary-entry-card';
+
+const top = document.createElement('div');
+top.className = 'diary-entry-top';
+
+const autorSpan = document.createElement('span');
+const ehOutroUsuario = item.autorId && item.autorId !== syncState.userId && item.autorId !== 'system_terca';
+autorSpan.className = 'diary-entry-author' + (ehOutroUsuario ? ' parceira' : '');
+autorSpan.textContent = item.autor;
+
+const dataSpan = document.createElement('span');
+dataSpan.textContent = item.data;
+
+top.appendChild(autorSpan);
+top.appendChild(dataSpan);
+
+const p = document.createElement('p');
+p.className = 'diary-entry-text';
+p.textContent = item.texto;
+
+const actions = document.createElement('div');
+actions.className = 'diary-entry-actions';
+
+const likeBtn = document.createElement('button');
+likeBtn.type = 'button';
+likeBtn.className = 'diary-like-btn' + (item.curtido ? ' curtido' : '');
+likeBtn.textContent = (item.curtido ? '♥ ' : '♡ ') + item.curtidas;
+likeBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+item.curtido = !item.curtido;
+item.curtidas += item.curtido ? 1 : -1;
+salvarEntradasLocalmente(true);
+renderizarEntradasDiario();
+});
+
+actions.appendChild(likeBtn);
+card.appendChild(top);
+card.appendChild(p);
+card.appendChild(actions);
+diaryEntriesList.appendChild(card);
+});
+diaryEntriesList.scrollTop = diaryEntriesList.scrollHeight;
+}
+
+let ultimoToqueInteracaoMs = 0;
+function registrarToqueUnico() {
+const agora = Date.now();
+if (agora - ultimoToqueInteracaoMs < 260) return false;
+ultimoToqueInteracaoMs = agora;
+return true;
+}
+
+function abrirModalConfiguracoes(e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+if (!registrarToqueUnico()) return;
+if (settingsModalOverlay) {
+settingsModalOverlay.style.display = 'flex';
+requestAnimationFrame(() => {
+settingsModalOverlay.classList.add('ativo');
+});
+}
+}
+
+function fecharModalConfiguracoes(e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+if (settingsModalOverlay) {
+settingsModalOverlay.classList.remove('ativo');
+settingsModalOverlay.style.display = 'none';
+}
+}
+
+function abrirDiario3D(e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+if (!registrarToqueUnico()) return;
+try { atualizarUISincronizacao(); } catch (_) {}
+try { renderizarEntradasDiario(); } catch (_) {}
+if (diaryBadge) diaryBadge.classList.add('oculto');
+if (diaryBook3d) {
+diaryBook3d.classList.remove('open');
+diaryBook3d.classList.add('closed');
+}
+if (diaryModalOverlay) {
+diaryModalOverlay.style.display = 'flex';
+diaryModalOverlay.classList.add('ativo');
+}
+requestAnimationFrame(() => {
+setTimeout(() => {
+if (diaryBook3d) {
+diaryBook3d.classList.remove('closed');
+diaryBook3d.classList.add('open');
+}
+}, 90);
+});
+}
+
+function fecharDiario3D(e) {
+if (e) { e.preventDefault(); e.stopPropagation(); }
+if (syncModalOverlay) {
+syncModalOverlay.classList.remove('ativo');
+syncModalOverlay.style.display = 'none';
+}
+if (diaryBook3d) {
+diaryBook3d.classList.remove('open');
+diaryBook3d.classList.add('closed');
+}
+setTimeout(() => {
+if (diaryModalOverlay) {
+diaryModalOverlay.classList.remove('ativo');
+diaryModalOverlay.style.display = 'none';
+}
+}, 380);
+}
+
+function adicionarEntradaDiario() {
+const texto = diaryInput.value.trim();
+if (!texto) {
+diaryInput.focus();
+return;
+}
+const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+entradasDiario.push({
+id: Date.now(),
+autor: syncState.userName || 'Você',
+autorId: syncState.userId,
+data: 'Hoje • ' + agora,
+texto: texto,
+curtidas: 1,
+curtido: true
+});
+salvarEntradasLocalmente(true);
+diaryInput.value = '';
+renderizarEntradasDiario();
+diaryInput.focus();
+}
+
+if (openDiaryBtn) {
+openDiaryBtn.addEventListener('click', abrirDiario3D);
+openDiaryBtn.addEventListener('touchend', abrirDiario3D, { passive: false });
+}
+if (diaryFrontCover) {
+const abrirCapa = (e) => {
+e.preventDefault();
+e.stopPropagation();
+diaryBook3d.classList.remove('closed');
+diaryBook3d.classList.add('open');
+};
+diaryFrontCover.addEventListener('click', abrirCapa);
+diaryFrontCover.addEventListener('touchend', abrirCapa, { passive: false });
+}
+if (closeDiaryModal) {
+closeDiaryModal.addEventListener('click', fecharDiario3D);
+closeDiaryModal.addEventListener('touchend', fecharDiario3D, { passive: false });
+}
+if (diaryModalOverlay) {
+diaryModalOverlay.addEventListener('click', (e) => {
+if (e.target === diaryModalOverlay) {
+fecharDiario3D(e);
+}
+});
+}
+diaryEntryForm.addEventListener('submit', (e) => {
+e.preventDefault();
+e.stopPropagation();
+adicionarEntradaDiario();
+});
+diaryAddBtn.addEventListener('click', (e) => {
+e.preventDefault();
+e.stopPropagation();
+adicionarEntradaDiario();
+});
+diaryInput.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+e.preventDefault();
+e.stopPropagation();
+adicionarEntradaDiario();
+}
+});
+
+
+let relCounterTimer = null;
+
+function parseDataInicioLocal(isoDateStr) {
+const str = (isoDateStr && /^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) ? isoDateStr : '2026-12-15';
+const partes = str.split('-').map(Number);
+return new Date(partes[0], partes[1] - 1, partes[2], 0, 0, 0, 0);
+}
+
+function formatarDataBR(isoDateStr) {
+const str = (isoDateStr && /^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) ? isoDateStr : '2026-12-15';
+const partes = str.split('-');
+return partes[2] + '/' + partes[1] + '/' + partes[0];
+}
+
+function atualizarContadorRelacionamento() {
+const iso = syncState.relationshipStartDate || '2026-12-15';
+if (relStartDateInput && document.activeElement !== relStartDateInput) {
+relStartDateInput.value = iso;
+}
+const inicio = parseDataInicioLocal(iso);
+const agora = new Date();
+let diffMs = agora.getTime() - inicio.getTime();
+if (diffMs < 0) diffMs = 0;
+
+const totalDias = Math.floor(diffMs / 86400000);
+
+// Cálculo calendário exato de anos, meses e dias
+let anos = agora.getFullYear() - inicio.getFullYear();
+let meses = agora.getMonth() - inicio.getMonth();
+let dias = agora.getDate() - inicio.getDate();
+
+if (dias < 0) {
+meses -= 1;
+const ultimoDiaMesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+dias += ultimoDiaMesAnterior;
+}
+if (meses < 0) {
+anos -= 1;
+meses += 12;
+}
+if (anos < 0) {
+anos = 0;
+meses = 0;
+dias = 0;
+}
+
+const restoDiaMs = diffMs % 86400000;
+const horas = Math.floor(restoDiaMs / 3600000);
+const minutos = Math.floor((restoDiaMs % 3600000) / 60000);
+const segundos = Math.floor((restoDiaMs % 60000) / 1000);
+
+const pad2 = (n) => String(n).padStart(2, '0');
+if (relYearsVal) relYearsVal.textContent = String(anos);
+if (relYearsLbl) relYearsLbl.textContent = anos === 1 ? 'Ano' : 'Anos';
+if (relMonthsVal) relMonthsVal.textContent = String(meses);
+if (relMonthsLbl) relMonthsLbl.textContent = meses === 1 ? 'Mês' : 'Meses';
+if (relDaysVal) relDaysVal.textContent = String(dias);
+if (relDaysLbl) relDaysLbl.textContent = dias === 1 ? 'Dia' : 'Dias';
+if (relClockVal) relClockVal.textContent = pad2(horas) + ':' + pad2(minutos) + ':' + pad2(segundos);
+if (relSummaryText) {
+relSummaryText.textContent = 'Desde ' + formatarDataBR(iso) + ' • ' + totalDias + (totalDias === 1 ? ' dia juntos' : ' dias juntos');
+}
+}
+
+function iniciarRelogioRelacionamento() {
+atualizarContadorRelacionamento();
+if (relCounterTimer) clearInterval(relCounterTimer);
+relCounterTimer = setInterval(atualizarContadorRelacionamento, 1000);
+}
+
+if (toggleRelDateBtn) {
+toggleRelDateBtn.addEventListener('click', (e) => {
+e.preventDefault();
+e.stopPropagation();
+diaryRelEditor.classList.toggle('ativo');
+if (diaryRelEditor.classList.contains('ativo')) {
+relStartDateInput.value = syncState.relationshipStartDate || '2026-12-15';
+relStartDateInput.focus();
+}
+});
+}
+
+if (saveRelDateBtn) {
+saveRelDateBtn.addEventListener('click', (e) => {
+e.preventDefault();
+e.stopPropagation();
+const novaData = relStartDateInput.value;
+if (!novaData) return;
+syncState.relationshipStartDate = novaData;
+salvarEstadoSync();
+atualizarContadorRelacionamento();
+diaryRelEditor.classList.remove('ativo');
+if (broadcastChannel) {
+try {
+broadcastChannel.postMessage({
+type: 'SYNC_REL_DATE',
+roomCode: syncState.roomCode,
+senderId: syncState.userId,
+relationshipStartDate: novaData
+});
+} catch (_) {}
+}
+if (syncState.cloudConfig && syncState.cloudConfig.databaseURL) {
+enviarParaNuvemFirebase();
+}
+});
+}
+
+// Inicializa canal de sincronização e UI
+iniciarRelogioRelacionamento();
+iniciarCanalLocal();
+atualizarUISincronizacao();
+if (syncState.cloudConfig) {
+iniciarSincronizacaoNuvem();
+}
+
+let vozesDisponiveis = [];
+let modoTTS = 'nenhum';
+let velocidadeFala = 1.0;
+let tomFala = 1.0;
+
+function sincronizarSeletores() {
+seletorVozes.innerHTML = '';
+modalSeletorVozes.innerHTML = '';
+if (vozesDisponiveis.length === 0) {
+const opt1 = document.createElement('option');
+opt1.value = '';
+opt1.textContent = 'Carregando vozes...';
+seletorVozes.appendChild(opt1);
+const opt2 = document.createElement('option');
+opt2.value = '';
+opt2.textContent = 'Carregando vozes...';
+modalSeletorVozes.appendChild(opt2);
+return;
+}
+vozesDisponiveis.forEach((voz, index) => {
+const option = document.createElement('option');
+option.value = index;
+option.textContent = voz.name + ' (' + voz.lang + ')' + (voz.default ? ' — Padrão' : '');
+seletorVozes.appendChild(option.cloneNode(true));
+modalSeletorVozes.appendChild(option);
+});
+const idxPt = vozesDisponiveis.findIndex(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
+if (idxPt >= 0) {
+seletorVozes.value = idxPt;
+modalSeletorVozes.value = idxPt;
+}
+}
+
+function popularSeletorFallback(rotulo) {
+seletorVozes.innerHTML = '';
+modalSeletorVozes.innerHTML = '';
+const opt = document.createElement('option');
+opt.value = 'fallback';
+opt.textContent = rotulo;
+seletorVozes.appendChild(opt.cloneNode(true));
+modalSeletorVozes.appendChild(opt);
+}
+
+if (openSettingsModal) {
+openSettingsModal.addEventListener('click', abrirModalConfiguracoes);
+openSettingsModal.addEventListener('touchend', abrirModalConfiguracoes, { passive: false });
+}
+if (closeSettingsModal) {
+closeSettingsModal.addEventListener('click', fecharModalConfiguracoes);
+closeSettingsModal.addEventListener('touchend', fecharModalConfiguracoes, { passive: false });
+}
+if (settingsModalOverlay) {
+settingsModalOverlay.addEventListener('click', (e) => {
+if (e.target === settingsModalOverlay) {
+fecharModalConfiguracoes(e);
+}
+});
+}
+rangeVelocidade.addEventListener('input', () => {
+velocidadeFala = parseFloat(rangeVelocidade.value);
+valVelocidade.textContent = velocidadeFala.toFixed(1) + 'x';
+});
+rangeTom.addEventListener('input', () => {
+tomFala = parseFloat(rangeTom.value);
+valTom.textContent = tomFala.toFixed(1);
+});
+seletorVozes.addEventListener('change', () => {
+modalSeletorVozes.value = seletorVozes.value;
+});
+modalSeletorVozes.addEventListener('change', () => {
+seletorVozes.value = modalSeletorVozes.value;
+});
+if (btnSalvarConfig) {
+btnSalvarConfig.addEventListener('click', (e) => {
+fecharModalConfiguracoes(e);
+statusAviso.textContent = 'Configurações de voz salvas com sucesso!';
+statusAviso.className = 'status-aviso sucesso';
+setTimeout(() => { statusAviso.className = 'status-aviso'; }, 3000);
+});
+}
+
+const baseConhecimento = {
+"olá": "Olá meu amigão! Como posso ajudar você hoje?",
+"olá meu amigo": "Olá meu amigão! Tudo certo por aí? Como posso te ajudar hoje?",
+"olá meu amigo, tudo bem": "Olá meu amigão! Por aqui tudo ótimo! E com você, como estão as coisas?",
+"oi": "Olá meu amigo! Estou pronta para ajudar.",
+"tudo bem": "Tudo ótimo por aqui, meu amigão! Em que posso ser útil agora?",
+"quem é você": "Sou a Terça-feira, sua assistente pessoal inteligente.",
+"o que você pode fazer": "Olá meu amigo! Posso conversar com você por texto ou voz, abrir nosso diário compartilhado com convite em tempo real, informar a hora e a data atual, responder curiosidades e fazer buscas rápidas na web.",
+"ajuda": "Você pode tocar nos botões redondos abaixo do painel, abrir o diário compartilhado no canto inferior direito para gerar um convite para sua parceira, digitar sua pergunta ou abrir o menu de configurações de voz no topo."
+};
+
+const curiosidades = [
+"Sabia que os polvos têm três corações e sangue azul? Dois bombeiam sangue para as brânquias e um para o resto do corpo!",
+"O mel nunca estraga: arqueólogos já encontraram potes de mel com mais de 3.000 anos no Egito que ainda estavam próprios para consumo.",
+"A luz do Sol leva cerca de 8 minutos e 20 segundos para viajar até a Terra.",
+"As lontras marinhas costumam dormir de mãos dadas para não se afastarem umas das outras na correnteza."
+];
+
+function sintetizarFeedbackSonoro(texto) {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return false;
+try {
+const ctx = new AudioCtx();
+if (ctx.state === 'suspended') { ctx.resume(); }
+const palavras = texto.trim().split(/\s+/).slice(0, 14);
+let tempo = ctx.currentTime + 0.03;
+palavras.forEach((palavra, idx) => {
+const duracao = Math.min(0.14, Math.max(0.055, palavra.length * 0.014));
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+const baseFreq = 210 + ((palavra.charCodeAt(0) || 65) % 9) * 14 + (idx % 3) * 12;
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(baseFreq, tempo);
+osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.12, tempo + duracao * 0.6);
+gain.gain.setValueAtTime(0.001, tempo);
+gain.gain.exponentialRampToValueAtTime(0.12, tempo + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.001, tempo + duracao);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(tempo);
+osc.stop(tempo + duracao + 0.01);
+tempo += duracao + 0.035;
+});
+const duracaoTotalMs = Math.ceil((tempo - ctx.currentTime) * 1000);
+setTimeout(() => { ctx.close().catch(() => {}); }, duracaoTotalMs);
+return true;
+} catch (e) { return false; }
+}
+
+function ativarFallbackSemSpeechSynthesis() {
+const temWebAudio = Boolean(window.AudioContext || window.webkitAudioContext);
+if (temWebAudio) {
+modoTTS = 'webaudio';
+popularSeletorFallback('Fallback de Áudio Embutido (Web Audio API)');
+} else {
+modoTTS = 'visual';
+popularSeletorFallback('Modo Visual Silencioso');
+}
+}
+
+function carregarVozesNativas() {
+if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+ativarFallbackSemSpeechSynthesis();
+return false;
+}
+vozesDisponiveis = window.speechSynthesis.getVoices();
+if (vozesDisponiveis.length === 0) { return false; }
+modoTTS = 'nativo';
+sincronizarSeletores();
+return true;
+}
+
+if ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined') {
+const carregouImediato = carregarVozesNativas();
+if (window.speechSynthesis.onvoiceschanged !== undefined) {
+window.speechSynthesis.onvoiceschanged = carregarVozesNativas;
+}
+if (!carregouImediato) {
+setTimeout(() => { if (vozesDisponiveis.length === 0) { ativarFallbackSemSpeechSynthesis(); } }, 1200);
+}
+} else {
+ativarFallbackSemSpeechSynthesis();
+}
+
+function falarTexto(texto) {
+if (modoTTS === 'nativo' && 'speechSynthesis' in window) {
+try {
+window.speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(texto);
+const indiceSelecionado = seletorVozes.value;
+if (indiceSelecionado !== '' && vozesDisponiveis[indiceSelecionado]) {
+utterance.voice = vozesDisponiveis[indiceSelecionado];
+}
+utterance.lang = 'pt-BR';
+utterance.rate = velocidadeFala;
+utterance.pitch = tomFala;
+window.speechSynthesis.speak(utterance);
+return;
+} catch (e) {}
+}
+if (modoTTS === 'webaudio') {
+sintetizarFeedbackSonoro(texto);
+return;
+}
+}
+
+btnTestarVoz.addEventListener('click', () => {
+falarTexto('Olá meu amigão! Esta é uma demonstração da voz da assistente Terça-feira.');
+});
+
+function exibirMensagemVisual(texto, tipo = 'assistant') {
+const div = document.createElement('div');
+div.className = 'message ' + tipo;
+div.textContent = texto;
+caixaMensagens.appendChild(div);
+caixaMensagens.scrollTop = caixaMensagens.scrollHeight;
+}
+
+function responderAssistente(resposta) {
+exibirMensagemVisual(resposta, 'assistant');
+falarTexto(resposta);
+}
+
+const padroesConversaCasual = [
+/^(oi|olá|ola|eae|e aí|fala|salve|bom dia|boa tarde|boa noite)\b/i,
+/\b(tudo bem|como vai|como você está|como vc ta|beleza|suave|tranquilo)\b/i,
+/\b(obrigado|obrigada|valeu|vlw|agradeço|tmj)\b/i,
+/\b(tchau|até mais|ate mais|falou|flw|boa noite|fui)\b/i,
+/\b(estou cansado|estou cansada|que dia|tô bem|to bem|tô mal|to mal|só queria conversar|vamos conversar|bater papo)\b/i,
+/\b(legal|que bom|massa|show|top|entendi|verdade|pois é|rs+|kk+|haha+)\b/i
+];
+
+function ehConversaCasual(texto) {
+const limpo = texto.trim().toLowerCase();
+if (!limpo) return false;
+if (/^(o que é|quem foi|quem é|onde fica|quando foi|como funciona|pesquise|busque|procure)\b/i.test(limpo)) {
+return false;
+}
+return padroesConversaCasual.some((regex) => regex.test(limpo));
+}
+
+function gerarRespostaCasualAcolhedora(texto) {
+const limpo = texto.trim().toLowerCase();
+if (/\b(bom dia)\b/i.test(limpo)) {
+return 'Bom dia, meu amigão! Espero que o seu dia esteja começando leve. Como você está se sentindo hoje?';
+}
+if (/\b(boa tarde)\b/i.test(limpo)) {
+return 'Boa tarde, meu amigo! Por aqui tudo tranquilo. Como está sendo a sua tarde?';
+}
+if (/\b(boa noite)\b/i.test(limpo)) {
+return 'Boa noite, meu amigão! Espero que você esteja tendo uma noite tranquila e acolhedora.';
+}
+if (/\b(obrigado|obrigada|valeu|vlw|agradeço)\b/i.test(limpo)) {
+return 'Imagina, meu amigo! Sempre que quiser conversar ou precisar de alguma coisa, é só chamar.';
+}
+if (/\b(tchau|até mais|ate mais|falou|flw|fui)\b/i.test(limpo)) {
+return 'Até mais, meu amigão! Se cuida e volta quando quiser bater um papo.';
+}
+if (/\b(cansado|cansada|mal|triste|estressado|estressada)\b/i.test(limpo)) {
+return 'Poxa, sinto muito que esteja assim, meu amigo. Respira um pouco, vai no seu ritmo — se quiser desabafar ou só distrair a cabeça, estou aqui com você.';
+}
+return 'Que bom falar com você, meu amigão! Estou por aqui te ouvindo — me conta como estão as coisas por aí.';
+}
+
+async function executarBuscaAmpla(termo) {
+if (ehConversaCasual(termo)) {
+const respostaAcolhedora = gerarRespostaCasualAcolhedora(termo);
+setTimeout(() => responderAssistente(respostaAcolhedora), 180);
+return;
+}
+exibirMensagemVisual('Realizando busca ampla sobre: "' + termo + '"...', 'system');
+try {
+const urlWiki = 'https://pt.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(termo);
+const respWiki = await fetch(urlWiki);
+if (respWiki.ok) {
+const dados = await respWiki.json();
+if (dados.extract) {
+responderAssistente(dados.extract);
+return;
+}
+}
+} catch (_) {}
+try {
+const urlSearch = 'https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(termo) + '&format=json&origin=*';
+const respSearch = await fetch(urlSearch);
+if (respSearch.ok) {
+const dadosSearch = await respSearch.json();
+const resultados = dadosSearch?.query?.search;
+if (resultados && resultados.length > 0) {
+const snippetLimpo = resultados[0].snippet.replace(/<[^>]+>?/gm, '');
+responderAssistente('Encontrei sobre "' + resultados[0].title + '": ' + snippetLimpo + '...');
+return;
+}
+}
+} catch (_) {}
+try {
+const urlDdg = 'https://api.duckduckgo.com/?q=' + encodeURIComponent(termo) + '&format=json&no_html=1&skip_disambig=1';
+const respDdg = await fetch(urlDdg);
+if (respDdg.ok) {
+const dadosDdg = await respDdg.json();
+if (dadosDdg.AbstractText) {
+responderAssistente(dadosDdg.AbstractText);
+return;
+}
+}
+} catch (_) {}
+responderAssistente('Não obtive resultados externos imediatos para "' + termo + '", meu amigo, mas registrei sua solicitação.');
+}
+
+function processarEntradaUsuario(textoUsuario) {
+const limpo = textoUsuario.trim();
+if (!limpo) return;
+exibirMensagemVisual(limpo, 'user');
+const query = limpo.toLowerCase().replace(/[?!.]+$/g, '').trim();
+if (baseConhecimento[query]) {
+setTimeout(() => responderAssistente(baseConhecimento[query]), 200);
+return;
+}
+if (query.includes('conectar parceira') || query.includes('convite') || query.includes('vincular')) {
+setTimeout(() => {
+responderAssistente('Abrindo o painel de convite e conexão do diário compartilhado agora, meu amigão!');
+abrirModalSincronizacao('convite');
+}, 200);
+return;
+}
+if (query.includes('diário') || query.includes('diario')) {
+setTimeout(() => {
+responderAssistente('Abrindo nosso Diário Compartilhado agora, meu amigão!');
+abrirDiario3D();
+}, 200);
+return;
+}
+if (query === 'que horas são' || query === 'que horas são agora' || query === 'horas') {
+const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+setTimeout(() => responderAssistente('Agora são ' + agora + ', meu amigão.'), 200);
+return;
+}
+if (query === 'que dia é hoje' || query === 'data' || query === 'data de hoje') {
+const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+setTimeout(() => responderAssistente('Hoje é ' + hoje + ', meu amigo.'), 200);
+return;
+}
+if (query.includes('curiosidade')) {
+const aleatoria = curiosidades[Math.floor(Math.random() * curiosidades.length)];
+setTimeout(() => responderAssistente(aleatoria), 200);
+return;
+}
+executarBuscaAmpla(limpo);
+}
+
+quickPhraseBtns.forEach((btn) => {
+btn.addEventListener('click', () => {
+const prompt = btn.getAttribute('data-prompt') || btn.textContent;
+processarEntradaUsuario(prompt);
+});
+});
+
+btnEnviarTexto.addEventListener('click', () => {
+const texto = campoTexto.value;
+campoTexto.value = '';
+processarEntradaUsuario(texto);
+});
+
+campoTexto.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+e.preventDefault();
+const texto = campoTexto.value;
+campoTexto.value = '';
+processarEntradaUsuario(texto);
+}
+});
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let segurandoMic = false;
+let textoReconhecido = '';
+
+if (SpeechRecognition) {
+recognition = new SpeechRecognition();
+recognition.lang = 'pt-BR';
+recognition.continuous = true;
+recognition.interimResults = true;
+
+recognition.onresult = (event) => {
+let finalStr = '';
+for (let i = event.resultIndex; i < event.results.length; i++) {
+if (event.results[i].isFinal) {
+finalStr += event.results[i][0].transcript + ' ';
+}
+}
+if (finalStr) {
+textoReconhecido += finalStr;
+}
+};
+
+recognition.onerror = () => {
+segurandoMic = false;
+voiceModeBtn.classList.remove('gravando');
+voiceHint.classList.remove('gravando');
+voiceHint.textContent = 'Segure o microfone para falar';
+};
+
+recognition.onend = () => {
+if (!segurandoMic && textoReconhecido.trim()) {
+const falaFinal = textoReconhecido.trim();
+textoReconhecido = '';
+processarEntradaUsuario(falaFinal);
+}
+};
+}
+
+function iniciarGravacao(e) {
+if (e) e.preventDefault();
+if (!recognition) {
+statusAviso.textContent = 'Reconhecimento de voz não suportado neste navegador. Use a barra de texto.';
+statusAviso.className = 'status-aviso aviso';
+setTimeout(() => { statusAviso.className = 'status-aviso'; }, 3500);
+return;
+}
+segurandoMic = true;
+textoReconhecido = '';
+voiceModeBtn.classList.add('gravando');
+voiceHint.classList.add('gravando');
+voiceHint.textContent = 'Ouvindo... Solte para enviar';
+try {
+recognition.start();
+} catch (_) {}
+}
+
+function pararGravacao(e) {
+if (e) e.preventDefault();
+if (!segurandoMic) return;
+segurandoMic = false;
+voiceModeBtn.classList.remove('gravando');
+voiceHint.classList.remove('gravando');
+voiceHint.textContent = 'Segure o microfone para falar';
+try {
+recognition.stop();
+} catch (_) {}
+}
+
+voiceModeBtn.addEventListener('pointerdown', iniciarGravacao);
+window.addEventListener('pointerup', pararGravacao);
+window.addEventListener('pointercancel', pararGravacao);
+
+
+(function initSplashScreen() {
+  const splash = document.getElementById('splashScreenOverlay');
+  const enterBtn = document.getElementById('splashEnterBtn');
+  if (!splash) return;
+  let closed = false;
+  function fecharSplash() {
+    if (closed) return;
+    closed = true;
+    splash.classList.add('hidden');
+    setTimeout(() => {
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }, 700);
+  }
+  if (enterBtn) enterBtn.addEventListener('click', fecharSplash);
+  setTimeout(fecharSplash, 3800);
+})();
+
+</script>
+</body>
+</html>
